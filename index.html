@@ -1324,7 +1324,10 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
 /* ===== 字體整理：大標題＝霞鶩文楷、章節標題＝思源宋體、其餘＝思源黑體 ===== */
 :root{--hand:"Noto Sans TC",system-ui,sans-serif;--title:"LXGW WenKai TC","Noto Sans TC",serif;--chap:"Noto Serif TC","Noto Sans TC",serif}
 .hero .hero-grid h1,.brand,.h2{font-family:var(--title)}
-.hero .hero-grid h1{font-weight:700;letter-spacing:.14em}
+.hero .hero-grid h1{font-family:"Noto Serif TC",var(--title),serif;font-weight:900;letter-spacing:.18em}
+/* 小晴的筆記（每站開頭）也用手寫體 */
+.sc-txt p,.sc-q{font-family:"QingHand","Iansui","LXGW WenKai TC",cursive}
+.sc-txt p{font-size:20px}.sc-q{font-size:21px}
 .kicker,.kicker .no{font-family:var(--chap)}
 .kicker .no{font-weight:900}.kicker{font-weight:700}
 /* 小晴的發現：漢儀新蒂浪花體（需電腦有安裝或提供字型檔），沒有時用手寫感的霞鶩文楷 */
