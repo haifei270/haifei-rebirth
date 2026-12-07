@@ -1434,6 +1434,10 @@ p{margin:0 0 1.5em}
 .reveal-note{margin-top:28px;padding-top:22px}
 .nextstop{margin-top:clamp(72px,8vw,110px)}
 @media (max-width:600px){section{padding:76px 0}.h3{margin-top:60px}.panel,.tip,.stagebox{padding:22px 18px}}
+/* 百格圖：混合垃圾圖示用黑色（深色模式改淺灰才看得見） */
+:root{--mixc:#2B2B2B}
+:root[data-theme="dark"]{--mixc:#D5DEE2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--mixc:#D5DEE2}}
 </style>
 </head>
 <body class="locked">
@@ -2155,7 +2159,7 @@ p{margin:0 0 1.5em}
   function ic(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'}
   var Wd={
     weight:{head:['種類','佔全台清回總重量'],note:'依重量：2025 年清回 <b>15,387 公噸</b>，<b>每個圖示＝1%（約 154 公噸）</b>。',
-      parts:[['分不出種類的混合垃圾',62,'#B9C3C7','62.3','mix','約 9,589 公噸'],['竹子、木頭',25,'#C9A64A','25.1','bamboo','約 3,862 公噸'],['寶特瓶',4,'#2F7585','4.4','bottle','約 678 公噸'],['漁具漁網',4,'#6FA9B5','3.5','net','約 537 公噸'],['玻璃、紙、鐵鋁罐',3,'#8C9BA3','3.2','can','約 486 公噸'],['保麗龍',2,'#D9634A','1.5','foam','約 235 公噸']],take:'用秤的：六成是分不出種類的混合垃圾，幾乎只能燒。'},
+      parts:[['分不出種類的混合垃圾',62,'var(--mixc)','62.3','mix','約 9,589 公噸'],['竹子、木頭',25,'#C9A64A','25.1','bamboo','約 3,862 公噸'],['寶特瓶',4,'#2F7585','4.4','bottle','約 678 公噸'],['漁具漁網',4,'#6FA9B5','3.5','net','約 537 公噸'],['玻璃、紙、鐵鋁罐',3,'#8C9BA3','3.2','can','約 486 公噸'],['保麗龍',2,'#D9634A','1.5','foam','約 235 公噸']],take:'用秤的：六成是分不出種類的混合垃圾，幾乎只能燒。'},
     count:{head:['種類','佔海岸垃圾件數'],note:'依件數：2025 年海岸快篩，<b>每個圖示＝100 件中的 1 件</b>。',
       parts:[['發泡浮球（保麗龍等）',41,'#D9634A','41','buoy','每 100 件中有 41 件'],['漁網繩索',20,'#6FA9B5','20','net','每 100 件中有 20 件'],['其他',39,'#B9C3C7','39','mix','每 100 件中有 39 件']],take:'用數的：保麗龍變第一名，六成跟漁業有關。'},
     sea:{head:['種類','佔海底垃圾比例'],note:'2020–2024 年海底調查，<b>每個圖示＝1%</b>。',
