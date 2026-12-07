@@ -1439,6 +1439,9 @@ p{margin:0 0 1.5em}
 :root[data-theme="dark"]{--mixc:#D5DEE2}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--mixc:#D5DEE2}}
 .do.do-static{cursor:default}.do.do-static:hover{transform:none}
+/* 出發轉場：字距造成的右側空白補回來，讓文字真正置中 */
+.fl-text{text-indent:.16em}
+.fl-text small{text-indent:.18em}
 </style>
 </head>
 <body class="locked">
