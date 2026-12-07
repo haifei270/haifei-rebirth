@@ -1159,65 +1159,6 @@ html{scroll-padding-top:96px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.cta,.maphint,.pill:not(.line),.pin:not(.seen)){background:linear-gradient(135deg,#4F9EC4 0%,#2E6B8E 100%);color:#F3F8FB;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(184,226,232,.18),0 10px 26px rgba(0,0,0,.38)}}
 .hero-ill{margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/9;background:#f6f3ea}
 .hero-ill .ill{width:100%;height:100%;display:block}
-/* ===== 精簡版：資訊直接呈現 ===== */
-.tip{cursor:default}
-.vs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
-.vs2 .vs{--ink:var(--cink);--muted:var(--cmuted);grid-template-columns:110px minmax(0,1fr);gap:18px;margin:0;padding:20px;border-radius:16px;background:var(--card);color:var(--cink);box-shadow:var(--shadow);align-items:start}
-.vs2 .vs .frame{width:110px;height:110px;border-radius:50%;transform:none!important}
-.vs2 .vs .fate{font-size:20px;font-family:var(--hand);font-weight:700;margin-bottom:6px}
-.vs2 .vs table{font-size:15.5px}.vs2 .vs th{width:76px;vertical-align:top;text-align:left;color:var(--cmuted);font-weight:500;padding:5px 8px 5px 0}.vs2 .vs td{padding:5px 0}
-.tcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
-.tcard{--ink:var(--cink);border-radius:16px;overflow:hidden;background:var(--card);color:var(--cink);box-shadow:var(--shadow);border-top:5px solid var(--c)}
-.tcard .frame{aspect-ratio:16/10;border-radius:0}.tcard .frame .ill{width:100%;height:100%}
-.tc-body{padding:14px 16px 18px}
-.tc-body .tg{display:inline-block;font-size:12.5px;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:999px;padding:0 10px}
-.tc-body h4{font-family:var(--hand);font-size:21px;margin:6px 0 4px;color:var(--cink)}
-.tc-body p{font-size:15px;line-height:1.75;margin:0 0 10px;color:var(--cink)}
-.tc-num b{display:block;font-family:var(--hand);font-size:26px;color:var(--c);line-height:1.2}
-.tc-num span{font-size:13px;color:var(--cmuted)}
-.dexgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
-.dexcol{--ink:var(--cink);border-radius:16px;background:var(--card);color:var(--cink);box-shadow:var(--shadow);overflow:hidden}
-.dexhead{background:var(--cc);color:#fff;padding:12px 18px}
-.dexhead b{display:block;font-family:var(--hand);font-size:23px;letter-spacing:.08em}
-.dexhead span{font-size:13.5px;opacity:.95}
-:root[data-theme="dark"] .dexhead{color:#152838}
-.dexitem{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;border-top:1px dashed var(--cline)}
-.dexitem:first-of-type{border-top:0}
-.dexico{width:64px;height:64px;border-radius:12px;background:#f6f3ea;padding:4px}.dexico .ill{width:100%;height:100%}
-.dexitem h4{margin:0 0 4px;font-family:var(--hand);font-size:19px;color:var(--cink)}
-.dexitem h4 small{display:block;font-family:inherit;font-size:13px;font-weight:400;color:var(--cmuted)}
-.dexitem p{margin:0;font-size:14.5px;line-height:1.75;color:var(--cink)}
-.wsub{font-size:15.5px;line-height:1.85;margin:6px 0 14px;color:var(--cink)}
-.stages .stage.stage-open{cursor:default;text-align:left;display:flex;flex-direction:column;padding:14px 14px 18px}
-.stage-open .n{transform:scale(1)}
-.stage-open > b{display:block;margin:2px 0 8px}
-.stage-open dl{margin:0;font-size:14.5px;line-height:1.7}
-.stage-open dt{color:var(--cgreen2);font-weight:700;font-size:13px;letter-spacing:.1em;margin-top:8px}
-.stage-open dd{margin:2px 0 0}
-.stages.stages-open{align-items:stretch}
-.lpanel .lsub{font-size:16.5px;line-height:1.9;margin:0 0 10px}
-.c-burn{color:var(--burn)}.c-re{color:var(--re)}.c-bury{color:var(--bury)}
-.lchart svg{width:100%;height:auto;display:block}
-.lc-g{stroke:var(--cline);stroke-width:1}
-.lc-a{font-size:12.5px;fill:var(--cmuted)}
-.lc-t{font-size:14px;font-weight:700;fill:var(--cink)}
-.lc-l{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
-.lc-re{stroke:var(--re)}.lc-tot{stroke:var(--brand)}
-.lc-dash{stroke-dasharray:3 9;opacity:.75}
-.lc-p{fill:var(--card);stroke-width:3}
-.lc-v{font-size:13px;font-weight:700;fill:var(--cink)}.lc-vre{fill:var(--re);font-size:15px}
-.lc-n{font-size:12.5px;fill:var(--cmuted);font-style:italic}
-.cogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:18px}
-.co2{--ink:var(--cink);--muted:var(--cmuted);padding:18px 20px 20px;border-radius:16px;background:var(--card);color:var(--cink);box-shadow:var(--shadow)}
-.co2 .frame{aspect-ratio:2.1;margin-bottom:12px}
-.co2 h3{font-family:var(--hand);font-size:22px;margin:0 0 4px;color:var(--cgreen)}
-.co2 .badge{display:inline-block;font-size:13px;border-radius:999px;padding:1px 12px;margin:2px 0 10px}
-.co2 .badge.yes{background:var(--re-soft);color:var(--re)}.co2 .badge.no{background:var(--bury-soft);color:var(--bury)}
-.co2 dl{display:grid;grid-template-columns:70px minmax(0,1fr);gap:6px 12px;margin:0 0 12px;font-size:15px;line-height:1.75}
-.co2 dt{color:var(--cmuted)}.co2 dd{margin:0}
-@media (max-width:900px){.tcards{grid-template-columns:repeat(2,minmax(0,1fr))}.dexgrid{grid-template-columns:1fr}}
-@media (max-width:760px){.vs2,.cogrid{grid-template-columns:1fr}}
-@media (max-width:480px){.tcards{grid-template-columns:1fr}}
 /* ===== 01–07 小晴的故事場景 ===== */
 .scene{--ink:var(--cink);display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center;max-width:900px;margin:10px auto 34px;padding:16px 28px 16px 16px;border-radius:20px;background:var(--card);color:var(--cink);box-shadow:var(--shadow)}
 .sc-art{border-radius:14px;overflow:hidden;aspect-ratio:400/240;background:#f3eee1}
@@ -1401,12 +1342,13 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     <a class="brand" href="#top">海廢重生記</a>
     <div class="tn-links" id="tnLinks">
       <a href="#story">序章</a>
-      <a href="#c1"><i>01</i>海廢</a>
-      <a href="#c3"><i>02</i>海岸</a>
-      <a href="#c4"><i>03</i>去向</a>
-      <a href="#c5"><i>04</i>再生</a>
-      <a href="#c6"><i>05</i>破洞</a>
-      <a href="#c7"><i>06</i>行動</a>
+      <a href="#c1"><i>01</i>定義</a>
+      <a href="#c2"><i>02</i>圖鑑</a>
+      <a href="#c3"><i>03</i>海岸</a>
+      <a href="#c4"><i>04</i>去向</a>
+      <a href="#c5"><i>05</i>再生</a>
+      <a href="#c6"><i>06</i>破洞</a>
+      <a href="#c7"><i>07</i>行動</a>
       <a href="#end">終章</a>
     </div>
   </div>
@@ -1486,29 +1428,56 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
 <!-- ============ 1 ============ -->
 <section id="c1" class="after">
   <div class="c">
-    <div class="kicker"><span class="no">01</span>第一站｜這算海廢嗎？袋子裡有什麼？</div>
-    <h2 class="h2"><span>海廢是什麼？</span><br><span>小晴的袋子裡又有什麼？</span></h2>
+    <div class="kicker"><span class="no">01</span>第一站｜這算海廢嗎？</div>
+    <h2 class="h2"><span>海廢和一般垃圾，</span><br><span>差在哪裡？</span></h2>
     <div class="t">
-      <p class="lead">海廢和一般垃圾的差別不在「它是什麼」，而在<mark>「它在哪裡、還有沒有人管」</mark>。同一個寶特瓶，可以是一般垃圾，也可以是海廢。</p>
+      <p class="lead">差別不在「它是什麼」，而在<mark>「它在哪裡、還有沒有人管」</mark>。同一個寶特瓶，可以是一般垃圾，也可以是海廢。</p>
     </div>
-    <div class="vs2 reveal"><div class="vs" id="vsBin"></div><div class="vs" id="vsSea"></div></div>
+    <div class="panel reveal">
+      <div class="seg" role="group" aria-label="一個寶特瓶的兩種命運" id="vsSeg">
+        <button type="button" data-v="bin" aria-pressed="true">丟進回收桶</button>
+        <button type="button" data-v="sea" aria-pressed="false">被沖進大海</button>
+      </div>
+      <div class="vs"><div class="frame" id="vsArt"></div><div><div class="fate" id="vsFate"></div><table><tbody id="vsRows"></tbody></table></div></div>
+    </div>
     <div class="t">
       <div class="defbox reveal"><b>海洋廢棄物（海廢）</b>：人做出來、被丟掉或弄丟，最後跑進海洋和海岸的垃圾，而且不會自己分解消失。它一旦離開陸地的清運系統，就會變得找不到主人、又髒又難回收。</div>
     </div>
-    <h3 class="h3">依被發現的地方，海廢分成四種</h3>
-    <div class="tcards" id="types"></div>
+    <h3 class="h3">海廢在哪裡？依被發現的地方分成四種</h3>
+    <div class="t"><p>海廢不只出現在沙灘上。依被發現的地方，可以分成四種。點卡片翻面，看看每一種是什麼、有多少。</p></div>
+    <div class="cards" id="types"></div>
+    <p class="count" aria-live="polite">已翻開 <b id="typeCount">0</b> / 4 張</p>
+    <div class="t"><div class="reveal-note" id="typesNote">沙灘、海面、海底、漁港，都有海廢。不管在哪裡被發現，它們都是離開了清運系統、找不到主人的垃圾。</div></div>
     <div class="t"><div class="tip reveal" data-tip="bottleDirty"><div><div class="lab">小科普</div><h4>塑膠在海裡會「消失」嗎？</h4><p>不會。塑膠被太陽曬、被海浪打，只會越碎越小，碎到小於 5 毫米就叫「塑膠微粒」。魚和貝類會把它吃下肚，最後可能回到我們的餐桌。所以海廢越早撿起來越好。</p></div></div></div>
+  </div>
+</section>
 
-    <h3 class="h3">袋子裡的六種海廢，能回收嗎？</h3>
-    <div class="t"><p>海廢能不能回收，要看三件事：<mark>夠不夠乾淨、材質是不是單一、數量夠不夠多</mark>。小晴袋子裡的六種東西，依這三件事排成三類：</p></div>
-    <div class="dexgrid" id="dex"></div>
-    <div class="t"><p class="wtake">保麗龍和漁網難回收，不是做不到，而是太髒、太輕、太雜，成本太高。</p></div>
+<!-- ============ 2 ============ -->
+<section id="c2" class="alt after">
+  <div class="c">
+    <div class="kicker"><span class="no">02</span>第二站｜袋子裡有什麼？</div>
+    <h2 class="h2"><span>海廢圖鑑：先猜，再翻面</span></h2>
+    <div class="t">
+      <p class="lead">海廢能不能回收，要看三件事：<mark>夠不夠乾淨、材質是不是單一、數量夠不夠多</mark>。下面每張卡片是一種常見海廢，先猜它能不能回收，再翻面看答案。</p>
+    </div>
+    <div class="cta" id="dexCta" data-ic="hand">每張卡片下面先選你的答案，選完卡片才會翻面揭曉</div>
+    <div class="cards three" id="dex"></div>
+    <p class="count" aria-live="polite">已翻開 <b id="dexCount">0</b> / 6 張　｜　猜對 <b id="dexScore">0 / 0</b> 題</p>
+    <div class="t"><div class="reveal-note" id="dexNote">翻完六張你會發現：能回收的海廢都<strong>夠乾淨、材質單一、數量夠多</strong>。保麗龍和漁網難回收，不是做不到，而是太髒、太輕、太雜，成本太高。</div></div>
+
+    <div class="duo">
+      <figure class="ph reveal" data-photo="foam"></figure>
+      <div>
+        <h3 class="h3" style="margin-top:0">用「秤的」和用「數的」，結果差很多</h3>
+        <p>保麗龍有 95% 是空氣，一大袋可能不到一公斤。所以用重量統計時，它幾乎看不見；改成一件一件數，它卻是海岸上的第一名。</p>
+        <p class="note">看海廢數字時，要先問：這是用秤的，還是用數的？</p>
+      </div>
+    </div>
     <div class="panel reveal">
-      <div class="wtitle">2025 年清回的海廢，裡面有什麼？用「秤的」和用「數的」，結果差很多</div>
-      <p class="wsub">保麗龍有 95% 是空氣，用重量統計時它幾乎看不見；改成一件一件數，它卻是海岸上的第一名。看海廢數字時，要先問：這是用秤的，還是用數的？</p>
-      <div class="seg" role="group" aria-label="切換統計方式" id="wSeg">
+      <div class="wtitle">2025 年清回的海廢，裡面有什麼？</div><div class="seg" role="group" aria-label="切換統計方式" id="wSeg">
         <button type="button" data-w="weight" aria-pressed="true">用秤的：依重量</button>
         <button type="button" data-w="count" aria-pressed="false">用數的：依件數</button>
+        
       </div>
       <div class="waffle-wrap">
         <div class="waffle" id="waffle" role="img"></div>
@@ -1522,7 +1491,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
 <!-- ============ 3 ============ -->
 <section id="c3" class="after">
   <div class="c">
-    <div class="kicker"><span class="no">02</span>第二站｜各地的袋子不一樣</div>
+    <div class="kicker"><span class="no">03</span>第三站｜各地的袋子不一樣</div>
     <h2 class="h2"><span>同樣是海廢，</span><br><span>為什麼各地問題不同？</span></h2>
     <div class="t">
       <p class="lead">海廢長什麼樣子，<mark>跟當地的季風、洋流和產業有關</mark>。點島上的標籤，看每一區一年、一個月、一天清回多少，裡面是什麼，最後又被怎麼處理。</p>
@@ -1561,21 +1530,32 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
 <!-- ============ 4 ============ -->
 <section id="c4" class="alt after">
   <div class="c">
-    <div class="kicker"><span class="no">03</span>第三站｜袋子去了哪裡？</div>
+    <div class="kicker"><span class="no">04</span>第四站｜袋子去了哪裡？</div>
     <h2 class="h2"><span>海廢撿起來之後的四道關卡</span></h2>
     <div class="t">
-      <p class="lead">海廢上岸後要經過撿拾、暫放、載運、處理四關。<mark>每一關都有人在做、都要花錢，也都可能卡住</mark>。四關的分工和卡關之處，直接列在下面。</p>
+      <p class="lead">海廢上岸後要經過撿拾、暫放、載運、處理四關。<mark>每一關都有人在做、都要花錢，也都可能卡住</mark>。點每一關看看。</p>
     </div>
+    <div class="cta" id="stCta" data-ic="hand">點 1～4 每一關的卡片，看誰在做、花多少錢、卡在哪</div>
     <div class="stages" id="stages"></div>
+    <div class="stagebox" id="stagebox" aria-live="polite"></div>
     <h3 class="h3">誰來清？四種海廢，由四個單位分頭負責</h3>
     <div class="t"><p>第一關「撿拾」由誰出手，要看海廢在哪裡被發現。沙灘、海面、海底、漁港，各有各的負責單位。</p></div>
     <div class="whogrid" id="whoGrid"></div>
     <div class="t"><p class="wtake">四個單位分頭管理，統計也分開算。所以不同新聞裡的海廢數字，常常對不起來；民眾通報時，也常常不知道該找誰。</p></div>
-    <div class="panel reveal lpanel">
-      <h3 class="h3" style="margin-top:0">最後一關的結果：回收變多了，但大多是竹木</h3>
-      <p class="lsub">2025 年全台清回 15,387 公噸：<b class="c-burn">焚化 65%</b>、<b class="c-re">回收 24%</b>、<b class="c-bury">掩埋 11%</b>。回收比例從 2020 年的 7.4% 一路升到 24.4%，但回收量（3,758 公噸）跟竹木的清回量（3,862 公噸）差不多；寶特瓶、漁網、保麗龍加起來還不到 1,500 公噸。</p>
-      <div class="lchart" id="lchart"></div>
-      <p class="note" style="margin:6px 0 0">資料：海保署歷年淨海成果；2020、2021 年回收量見自由時報報導，2025 年為海保署清理統計（含漁港 4,879 公噸，漁港回收率僅 8.25%）。2022–2024 年官方沒有公布全年回收量，所以用虛線連接。</p>
+    <div class="duo rev">
+      <figure class="ph reveal" data-photo="incinerator"></figure>
+      <div>
+        <h3 class="h3" style="margin-top:0">最後一關的結果：大多燒掉</h3>
+        <p class="note" style="margin:0 0 10px">先比較五年前（2020）和現在（2025）的全台結果；漁港廢棄物由漁業署另外統計，可單獨切換查看。</p>
+        <div class="seg" role="group" aria-label="切換資料" id="splitSeg">
+          <button type="button" data-s="2020" aria-pressed="false">全台・2020 年</button>
+          <button type="button" data-s="2025" aria-pressed="true">全台・2025 年</button>
+          <button type="button" data-s="port" aria-pressed="false">只看漁港・2025 年</button>
+        </div>
+        <div class="split" id="split" role="img"></div>
+        <ul class="slegend" id="slegend"></ul>
+        <p class="note" id="splitNote" style="margin:0"></p>
+      </div>
     </div>
     <div class="t"><div class="tip reveal" data-tip="trashbag"><div><div class="lab">小科普</div><h4>燒掉就沒事了嗎？</h4><p>焚化可以把垃圾體積縮小很多，但燒完還會剩下「底渣」和「飛灰」，還是要再處理或掩埋；燒塑膠也會排放二氧化碳。掩埋場如果蓋在海邊、垃圾又沒蓋好，颳風下雨時可能再被沖回海裡。</p></div></div></div>
   </div>
@@ -1584,12 +1564,13 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
 <!-- ============ 5 ============ -->
 <section id="c5" class="after">
   <div class="c">
-    <div class="kicker"><span class="no">04</span>第四站｜誰把它變回資源？</div>
+    <div class="kicker"><span class="no">05</span>第五站｜誰把它變回資源？</div>
     <h2 class="h2"><span>那 24% 被回收的海廢，</span><br><span>變成了什麼？</span></h2>
     <div class="t">
-      <p class="lead">台灣已經有公司能把漁網變衣服、蚵殼變襪子、保麗龍變鍵盤。<mark>技術不是問題，問題是成本</mark>：海廢太髒、太輕、太分散，全新的塑膠又便宜。下面是四個例子。</p>
+      <p class="lead">台灣已經有公司能把漁網變衣服、蚵殼變襪子、保麗龍變鍵盤。<mark>技術不是問題，問題是成本</mark>：海廢太髒、太輕、太分散，全新的塑膠又便宜。點下面的公司看看。</p>
     </div>
-    <div class="cogrid" id="cobox"></div>
+    <div class="seg cotabs" id="cotabs" role="group" aria-label="選擇公司"></div>
+    <div id="cobox" aria-live="polite"></div>
     <p class="note" style="margin-top:12px">成本壓力和投入意願，是本報導依公開報導所做的相對評估，不是官方指標。</p>
     <div class="duo">
       <figure class="ph reveal" data-photo="pellets"></figure>
@@ -1617,7 +1598,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
 <!-- ============ 6 ============ -->
 <section id="c6" class="alt after">
   <div class="c">
-    <div class="kicker"><span class="no">05</span>第五站｜還沒補上的洞</div>
+    <div class="kicker"><span class="no">06</span>第六站｜還沒補上的洞</div>
     <h2 class="h2"><span>錢花了、垃圾少了，</span><br><span>但還有四個破洞</span></h2>
     <div class="t"><p class="lead">海岸上留存的垃圾，從 2019 年的 2,294 公噸降到 2025 年的 772 公噸，<mark>少了 66%</mark>。環境部 2020–2025 年海岸清潔編列約 4.13 億元，執行率 90.31%。但下面這些問題，<mark>光靠多撿垃圾解決不了</mark>。</p></div>
     <div class="goodnews reveal">
@@ -1679,7 +1660,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
 <section id="c7" class="after">
   <div class="c">
     <div class="act">
-      <div class="kicker"><span class="no">06</span>第六站｜下一袋可以更少</div>
+      <div class="kicker"><span class="no">07</span>第七站｜下一袋可以更少</div>
       <h2 class="h2"><span>最好的回收，</span><br><span>是一開始就不產生</span></h2>
       <div class="t"><p class="lead">回到小晴的那一袋。<mark>它最可能的結局是焚化爐</mark>。要讓下一袋更輕，得從源頭開始。下次去海邊，你可以這樣做：</p></div>
       <div class="dos">
@@ -1870,7 +1851,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     var n=cur==='dark'?'light':'dark';root.setAttribute('data-theme',n);onScroll()});
   /* 頁首：章節目錄（液態玻璃外觀）＋走在跑條上的小烏龜 */
   var bar=document.getElementById('tnFill');
-  var STEPS=[['story','序章','小晴的一袋海廢'],['c1','第一站','這算海廢嗎？'],['c3','第二站','各地的袋子不一樣'],['c4','第三站','袋子去了哪裡？'],['c5','第四站','誰把它變回資源？'],['c6','第五站','還沒補上的洞'],['c7','第六站','下一袋可以更少'],['end','終章','小晴的下一袋']];
+  var STEPS=[['story','序章','小晴的一袋海廢'],['c1','第一站','這算海廢嗎？'],['c2','第二站','袋子裡有什麼？'],['c3','第三站','各地的袋子不一樣'],['c4','第四站','袋子去了哪裡？'],['c5','第五站','誰把它變回資源？'],['c6','第六站','還沒補上的洞'],['c7','第七站','下一袋可以更少'],['end','終章','小晴的下一袋']];
   var secs=STEPS.map(function(s){return document.getElementById(s[0])});
   var links=[].slice.call(document.querySelectorAll('#tnLinks a')),turtleEl=document.getElementById('turtle'),navEl=document.getElementById('topnav'),curStep=-2;
   function setStep(i){if(i===curStep)return;curStep=i;
@@ -1888,8 +1869,8 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
   /* 每一站最後：引導到下一站 */
   for(var si=1;si<STEPS.length-1;si++){(function(i){var sec=secs[i],box=sec.querySelector(':scope > .c');if(!box)return;
     var w=document.createElement('div');w.className='nextstop';
-    w.innerHTML='<span class="ns-lab"></span>';
-    box.appendChild(w)})(si)}
+    w.innerHTML='<span class="ns-lab">讀完了嗎？</span><button type="button" class="pill ns-btn">下一'+(i+1===STEPS.length-1?'章：終章':'站：'+STEPS[i+1][1])+'｜'+STEPS[i+1][2]+' ↓</button>';
+    w.querySelector('button').addEventListener('click',function(){secs[i+1].scrollIntoView({behavior:'smooth'})});box.appendChild(w)})(si)}
   /* ---- 下潛：依捲動深度改變海水顏色 ---- */
   var sunEl=document.getElementById('sun'),sparks=[];for(var sp=0;sp<14;sp++){var spk=document.createElement('i');spk.className='sparkle';spk.setAttribute('aria-hidden','true');spk.style.cssText='left:'+(45+Math.random()*52)+'%;top:'+(2+Math.random()*38)+'%;animation-delay:'+(-Math.random()*3.2)+'s;animation-duration:'+(2.4+Math.random()*2)+'s';document.body.appendChild(spk);sparks.push(spk)}
   var oceanEl=document.getElementById('ocean'),raysEl=document.getElementById('rays'),bubEl=document.getElementById('bubbles'),meterEl=document.getElementById('meter'),zoneEl=document.getElementById('zone'),gaugeEl=document.querySelector('#depth .gauge i');
@@ -1929,7 +1910,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     requestAnimationFrame(f)}
   /* 內文裡的數據自動加粗放大（有單位、或有千分位/小數的數字；年份不處理） */
   var NUM_RE=/(\d[\d,]*(?:\.\d+)?)(\s?)(公噸|公斤|萬人次|人次|艘次|億元|公里|噸|%|萬|億|艘|名|處|件|筆|天|次|顆)?/g;
-  var NUM_SKIP='script,style,svg,button,label,.dat,.big,.cu,.num,.stat,.wlegend,.rrow,.legend,.mini,.split,.hbar,.pin,.kicker,.h2,h1,.calc,.seg,.count,figcaption,.sources,.byline,footer,#depth,#toc,.verdict,.rcard,.jar-count,.ch-box,.fl-text,.rgrid,.slegend,.cta,.maphint,.pie-leg,.pie-c,.scene,.ns-xq,.tc-num,.dexitem h4,.lpanel';
+  var NUM_SKIP='script,style,svg,button,label,.dat,.big,.cu,.num,.stat,.wlegend,.rrow,.legend,.mini,.split,.hbar,.pin,.kicker,.h2,h1,.calc,.seg,.count,figcaption,.sources,.byline,footer,#depth,#toc,.verdict,.rcard,.jar-count,.ch-box,.fl-text,.rgrid,.slegend,.cta,.maphint,.pie-leg,.pie-c,.scene,.ns-xq';
   function markNums(root){if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),nodes=[],n;
     while((n=w.nextNode())){if(!/\d/.test(n.nodeValue))continue;var pe=n.parentElement;if(!pe||pe.closest(NUM_SKIP))continue;nodes.push(n)}
     nodes.forEach(function(node){var s=node.nodeValue,out=[],last=0,m,hit=false;NUM_RE.lastIndex=0;
@@ -1949,7 +1930,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     if(!p){f.style.display='none';return}
     f.innerHTML=photoHTML(f.dataset.photo)+'<figcaption>'+p.cap+'　｜　'+p.credit+'</figcaption>'});
   var pc=document.getElementById('photoCredits');
-  pc.innerHTML=Object.keys(PHOTOS).filter(function(k){return k!=='ghostnet'&&k!=='hero'&&k!=='incinerator'}).map(function(k){var p=PHOTOS[k];return '<li>'+p.cap+'：<a href="'+p.url+'" target="_blank" rel="noopener">'+p.credit+'</a>，'+p.license+'</li>'}).join('')||'<li>（無）</li>';
+  pc.innerHTML=Object.keys(PHOTOS).filter(function(k){return k!=='ghostnet'&&k!=='hero'}).map(function(k){var p=PHOTOS[k];return '<li>'+p.cap+'：<a href="'+p.url+'" target="_blank" rel="noopener">'+p.credit+'</a>，'+p.license+'</li>'}).join('')||'<li>（無）</li>';
 
   /* 小圖示 */
   document.querySelectorAll('[data-bag]').forEach(function(d){d.insertAdjacentHTML('afterbegin','<span class="ico">'+obj('trashbag')+'</span>')});
@@ -1963,7 +1944,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     var last=i===BOOK.length-1;bNext.textContent=last?(isLocked()?'跟著這袋海廢出發 ↓':'繼續往下看 ↓'):'下一頁 →';bNext.classList.toggle('go',last&&isLocked())}
   bPrev.addEventListener('click',function(){if(bi>0)book(bi-1)});
   function unlock(){if(!isLocked())return;document.body.classList.remove('locked');refreshLocks();bNext.classList.remove('go');bNext.textContent='繼續往下看 ↓';
-    requestAnimationFrame(function(){fitAll();onScroll()});toast('出發！跟著小晴的袋子，走完七個站')}
+    requestAnimationFrame(function(){placeTrack(curStage);fitAll();onScroll()});toast('出發！跟著小晴的袋子，走完七個站')}
   bNext.addEventListener('click',function(){if(bi<BOOK.length-1)book(bi+1);else if(isLocked())openChoice();else document.getElementById('c1').scrollIntoView({behavior:'smooth'})});
   book(0);
 
@@ -2007,8 +1988,11 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     bin:{art:obj('bottle','乾淨的寶特瓶'),fate:'一般垃圾：還在清運系統裡',col:'var(--re)',rows:[['在哪裡','陸地上，被丟進垃圾桶或回收桶'],['誰負責','你自己分類，清潔隊依《廢棄物清理法》收走'],['長什麼樣','乾淨、完整、看得出是什麼材質'],['下場','送進回收廠，做成再生塑膠粒'],['法律上叫','一般廢棄物']]},
     sea:{art:obj('bottleDirty','長滿藤壺和藻類的寶特瓶'),fate:'海廢：離開了清運系統',col:'var(--burn)',rows:[['在哪裡','<b>海岸、海面或海底</b>，被風、河川、海浪帶走'],['誰負責','<b>找不到是誰丟的</b>，只能靠政府、志工、漁民撿回來'],['長什麼樣','<b>泡過海水、沾滿泥沙、長藤壺、曬到碎掉</b>'],['下場','<b>太髒很難回收，大多送去燒掉</b>'],['法律上叫','海洋廢棄物']]}
   };
-  function drawVS(id,d){var el=document.getElementById(id);if(!el)return;el.innerHTML='<div class="frame">'+d.art+'</div><div><div class="fate" style="color:'+d.col+'">'+d.fate+'</div><table><tbody>'+d.rows.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>'}).join('')+'</tbody></table></div>'}
-  drawVS('vsBin',VS.bin);drawVS('vsSea',VS.sea);
+  function setVS(k){var d=VS[k];document.querySelectorAll('#vsSeg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===k)});
+    document.getElementById('vsArt').innerHTML=d.art;var f=document.getElementById('vsFate');f.textContent=d.fate;f.style.color=d.col;
+    document.getElementById('vsRows').innerHTML=d.rows.map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>'}).join('')}
+  document.querySelectorAll('#vsSeg button').forEach(function(b){b.addEventListener('click',function(){setVS(b.dataset.v)})});
+  setVS('bin');
 
   /* 翻卡 */
   function makeCards(el,list,front,back,countId,noteId,opts){var flipped={},score=0,guessed=0;opts=opts||{};
@@ -2035,9 +2019,9 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     {k:'seabed',c:'#3f6f5a',tag:'海底',name:'海底廢棄物',q:'沉在海底，纏住海龜和珊瑚',what:'沉在海床、纏在礁石上的垃圾，最多的是遺失的漁網，被叫做「幽靈漁網」。',who:'海保署，加上 6,089 名「潛海戰將」潛水員下海打撈。',look:'纏在礁石上的漁網、繩索，還有沉下去的輪胎和金屬。',num:'63.27%',cap:'海底垃圾中漁具的比例（2020–2024）'},
     {k:'port',c:'#9a6a78',tag:'漁港',name:'漁港廢棄物',q:'漁船帶回港的垃圾，要放哪裡？',what:'漁船出海時產生、帶回港口的垃圾和廢漁具，先集中在漁港的「海廢暫置區」。',who:'農業部漁業署和地方政府，全國已設 93 處海廢暫置區。',look:'破漁網、斷繩子、保麗龍浮具，和漁船上產生的生活垃圾。',num:'8.25%',cap:'2025 年漁港廢棄物中被回收的比例'}
   ];
-  /* 四種海廢：直接呈現，不用翻牌 */
-  document.getElementById('types').innerHTML=TYPES.map(function(t,i){return '<article class="tcard reveal" style="--c:'+t.c+';--d:'+(i*.08)+'s"><div class="frame">'+paint('0 0 160 160',CARDSCN[t.k],'',' preserveAspectRatio="xMidYMid slice"')+'</div><div class="tc-body"><span class="tg">'+t.tag+'</span><h4>'+t.name+'</h4><p>'+t.what+'</p><div class="tc-num"><b>'+t.num+'</b><span>'+t.cap+'</span></div></div></article>'}).join('');
-  document.querySelectorAll('#types .tcard').forEach(function(x){io.observe(x)});
+  makeCards(document.getElementById('types'),TYPES,
+    function(t){return '<div class="frame">'+paint('0 0 160 160',CARDSCN[t.k])+'</div><span class="tg">'+t.tag+'</span><h3>'+t.name+'</h3><div class="q">'+t.q+'</div>'},
+    function(t){return '<h3>'+t.name+'</h3><dl><dt>是什麼</dt><dd>'+t.what+'</dd><dt>常見的樣子</dt><dd>'+t.look+'</dd><dt>關鍵數字</dt><dd><div class="big">'+t.num+'</div>'+t.cap+'</dd></dl>'},'typeCount','typesNote');
   /* 04「誰來清」：四種海廢由不同單位負責 */
   document.getElementById('whoGrid').innerHTML=TYPES.map(function(t){return '<div class="whocard reveal" style="--c:'+t.c+'"><div class="whoill">'+paint('0 0 160 160',CARDSCN[t.k],'',' preserveAspectRatio="xMidYMid slice"')+'</div><div class="whobody"><span class="tg">'+t.tag+'</span><h4>'+t.name+'</h4><p>'+t.who+'</p></div></div>'}).join('');
   document.querySelectorAll('#whoGrid .whocard').forEach(function(x,i){x.style.setProperty('--d',(i*.1)+'s');io.observe(x)});
@@ -2050,11 +2034,10 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     {i:'oyster',c:'#9a6a78',name:'蚵殼',verdict:'能回收',where:'彰化、雲林、嘉義、台南的養蚵區',ton:'約 10 萬公噸',tl:'台灣每年產生的廢棄蚵殼（水試所估計）',to:'磨成粉後混進回收塑膠抽成紗線，做成保暖的「海毛紗」襪子；但大部分還是被丟在路邊。'}
   ];
   DEX.forEach(function(d){d.ans=d.verdict==='能回收'?0:d.verdict==='看情況'?1:2});
-  /* 六種海廢：依能不能回收排成三欄，直接看答案 */
-  var DEXG=[['能回收','var(--re)','乾淨、材質單一、量又多'],['看情況','var(--bury)','要先分類、清乾淨'],['幾乎不能','var(--burn)','材質混雜、又髒又碎']];
-  document.getElementById('dex').innerHTML=DEXG.map(function(g,gi){return '<div class="dexcol reveal" style="--cc:'+g[1]+';--d:'+(gi*.1)+'s"><div class="dexhead"><b>'+g[0]+'</b><span>'+g[2]+'</span></div>'+
-    DEX.filter(function(d){return d.ans===gi}).map(function(d){return '<div class="dexitem"><div class="dexico">'+obj(d.i)+'</div><div><h4>'+d.name+'<small>'+(d.tl?d.ton:d.ton+'・2025 年清回')+'</small></h4><p>'+d.to+'</p></div></div>'}).join('')+'</div>'}).join('');
-  document.querySelectorAll('#dex .dexcol').forEach(function(x){io.observe(x)});
+  makeCards(document.getElementById('dex'),DEX,
+    function(t){return '<div class="frame">'+obj(t.i)+'</div><h3 style="margin-top:14px">'+t.name+'</h3><div class="q">你覺得它能回收嗎？</div>'},
+    function(t){return '<span class="verdict">'+t.verdict+'</span><h3>'+t.name+'</h3><dl><dt>常出現在</dt><dd>'+t.where+'</dd><dt>最後變成什麼</dt><dd>'+t.to+'</dd><dt>'+(t.tl||'2025 年全台清回')+'</dt><dd><div class="big">'+t.ton+'</div></dd></dl>'},'dexCount','dexNote',
+    {guess:true,choices:['能回收','看情況','不能回收'],scoreId:'dexScore'});
 
   /* waffle */
   // 每種垃圾的小圖示（24x24，單色，用 currentColor 上色）
@@ -2225,12 +2208,12 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     if(!seen[k]){seen[k]=1;pinEls[k].classList.add('seen');expEls[k].classList.add('on')}
     document.getElementById('fc').textContent=Object.keys(seen).length;
     mNextBtn.textContent=allSeen()?'看探索成果 ★':'下一區 →'}
-  function showFinale(){dlg.classList.add('fin');document.getElementById('mArea').textContent='第二站完成';document.getElementById('mTitle').textContent='五片海岸都探索完了！';
+  function showFinale(){dlg.classList.add('fin');document.getElementById('mArea').textContent='第三站完成';document.getElementById('mTitle').textContent='五片海岸都探索完了！';
     mBody.classList.remove('anim-in');void mBody.offsetWidth;mBody.classList.add('anim-in');
     mBody.innerHTML='<div class="fin-wrap"><div class="fin-icons">'+keys.map(function(k,i){return '<span style="--c:'+colors[k]+';--i:'+i+'">'+ic(regIcon[k])+'</span>'}).join('')+'</div>'+
       '<h3>同樣是海廢，五個地方五種命運</h3><ul class="fin-list">'+keys.map(function(k,i){return '<li style="--c:'+colors[k]+';--i:'+i+'">'+finText[k]+'</li>'}).join('')+'</ul>'+
       '<p style="margin:0 0 18px">小晴的袋子也被載走了。下一站，看看撿起來的海廢，究竟經過哪些關卡。</p>'+
-      '<div class="fin-btns"><button type="button" class="pill" id="finGo">前往第三站：袋子去了哪裡 →</button><button type="button" class="pill line" id="finStay">留在地圖再看看</button></div></div>';
+      '<div class="fin-btns"><button type="button" class="pill" id="finGo">前往第四站：袋子去了哪裡 →</button><button type="button" class="pill line" id="finStay">留在地圖再看看</button></div></div>';
     for(var b=0;b<14;b++){var bub=document.createElement('span');bub.className='tbub';var s=6+Math.random()*14;bub.style.cssText='left:'+(Math.random()*100)+'%;width:'+s+'px;height:'+s+'px;--x:'+(Math.random()*40-20)+'px;animation-delay:'+(Math.random()*.8)+'s';mBody.querySelector('.fin-wrap').appendChild(bub)}
     document.getElementById('finGo').addEventListener('click',function(){dlg.close();document.getElementById('c4').scrollIntoView({behavior:'smooth'})});
     document.getElementById('finStay').addEventListener('click',function(){dlg.close()})}
@@ -2247,28 +2230,36 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     {n:'載運',h:'第三關：載運',who:'鄉鎮清潔隊，或政府委託的清運業者。',cost:'環境部 2020–2025 年海岸清潔編列約 4.13 億元。保麗龍又大又輕、離島要用船運，運費最貴。',hard:'外島沒有大型處理廠，所有垃圾都要用船運回台灣。'},
     {n:'處理',h:'第四關：處理',who:'焚化廠、掩埋場，以及少數願意收海廢的回收再生公司。',cost:'2025 年焚化 9,997 公噸、掩埋 1,632 公噸、回收 3,758 公噸。',hard:'回收廠只想收乾淨、單一材質的東西；混雜又髒的海廢，最後幾乎都進了焚化爐。'}
   ];
-  /* 四道關卡：直接把每一關的說明攤開，不用點 */
-  var stEl=document.getElementById('stages');
-  stEl.innerHTML=STAGES.map(function(s,i){return '<article class="stage stage-open reveal" style="--d:'+(i*.1)+'s"><span class="n" aria-hidden="true">'+(i+1)+'</span><div class="frame">'+paint('0 0 140 140',STG[i])+'</div><b>'+(i+1)+'　'+s.n+'</b><dl><dt>誰在做</dt><dd>'+s.who+'</dd><dt>花多少</dt><dd>'+s.cost+'</dd><dt>卡在哪</dt><dd>'+s.hard+'</dd></dl></article>'}).join('');
-  [].forEach.call(stEl.children,function(b){io.observe(b)});
-  /* 第四關的結果：歷年回收率與清除量折線圖（不用切換） */
-  (function(){var el=document.getElementById('lchart');if(!el)return;
-    var YRS=[2020,2021,2022,2023,2024,2025],X=function(i){return 96+i*92};
-    var RATE=[[0,7.4,'7.4%'],[1,13.9,'13.9%'],[5,24.4,'24.4%']];
-    var TOT=[15134,14477,17258,16018,20439,15387];
-    var ry=function(v){return 170-v/30*130},ty=function(v){return 350-(v-10000)/12000*110};
-    var s='<text x="10" y="22" class="lc-t">回收再利用的比例</text>';
-    [0,10,20,30].forEach(function(v){s+='<line x1="60" x2="570" y1="'+ry(v)+'" y2="'+ry(v)+'" class="lc-g"/><text x="52" y="'+(ry(v)+4)+'" class="lc-a" text-anchor="end">'+v+'%</text>'});
-    s+='<path d="M'+X(0)+' '+ry(7.4)+'L'+X(1)+' '+ry(13.9)+'" class="lc-l lc-re"/>';
-    s+='<path d="M'+X(1)+' '+ry(13.9)+'L'+X(5)+' '+ry(24.4)+'" class="lc-l lc-re lc-dash"/>';
-    s+='<text x="'+X(3)+'" y="'+(ry(19.1)+28)+'" class="lc-n" text-anchor="middle">2022–2024 官方未公布全年回收量</text>';
-    RATE.forEach(function(p){s+='<circle cx="'+X(p[0])+'" cy="'+ry(p[1])+'" r="6" class="lc-p lc-re"/><text x="'+X(p[0])+'" y="'+(ry(p[1])-12)+'" class="lc-v lc-vre" text-anchor="middle">'+p[2]+'</text>'});
-    s+='<text x="10" y="212" class="lc-t">每年清回的海廢（公噸）</text>';
-    [10000,15000,20000].forEach(function(v){s+='<line x1="60" x2="570" y1="'+ty(v)+'" y2="'+ty(v)+'" class="lc-g"/><text x="52" y="'+(ty(v)+4)+'" class="lc-a" text-anchor="end">'+(v/10000)+' 萬</text>'});
-    s+='<path d="'+TOT.map(function(v,i){return (i?'L':'M')+X(i)+' '+ty(v)}).join('')+'" class="lc-l lc-tot"/>';
-    TOT.forEach(function(v,i){s+='<circle cx="'+X(i)+'" cy="'+ty(v)+'" r="5" class="lc-p lc-tot"/><text x="'+X(i)+'" y="'+(ty(v)-11)+'" class="lc-v" text-anchor="middle">'+fmt(v)+'</text>'});
-    YRS.forEach(function(y,i){s+='<text x="'+X(i)+'" y="376" class="lc-a" text-anchor="middle">'+y+'</text>'});
-    el.innerHTML='<svg viewBox="0 0 600 384" role="img" aria-label="2020 年回收 7.4%、2021 年 13.9%、2025 年 24.4%；每年清回 1.4 到 2 萬公噸">'+s+'</svg>'})();
+  var stEl=document.getElementById('stages'),stBox=document.getElementById('stagebox');
+  stEl.innerHTML=STAGES.map(function(s,i){return '<button type="button" class="stage reveal" style="--d:'+(i*.12)+'s" aria-pressed="false"><span class="n" aria-hidden="true">'+(i+1)+'</span><div class="frame">'+paint('0 0 140 140',STG[i])+'</div><b>'+(i+1)+'　'+s.n+'</b></button>'}).join('');
+  var stBtns=[].slice.call(stEl.children);stBtns.forEach(function(b){io.observe(b)});
+  // 軌道與移動的垃圾袋
+  var track=document.createElement('div');track.className='track';track.setAttribute('aria-hidden','true');
+  track.innerHTML='<div class="line"><i></i></div>'+STAGES.map(function(){return '<span class="dot"></span>'}).join('')+'<span class="bagger">'+obj('trashbag')+'</span>';
+  stEl.parentNode.insertBefore(track,stEl);
+  var tLine=track.querySelector('.line'),tFill=tLine.querySelector('i'),tDots=[].slice.call(track.querySelectorAll('.dot')),bagger=track.querySelector('.bagger'),curStage=-1;
+  function centers(){var base=stEl.getBoundingClientRect();return stBtns.map(function(b){var r=b.getBoundingClientRect();return r.left-base.left+r.width/2})}
+  function placeTrack(i){var cs=centers();tLine.style.left=cs[0]+'px';tLine.style.width=(cs[cs.length-1]-cs[0])+'px';
+    tDots.forEach(function(d,k){d.style.left=cs[k]+'px';d.classList.toggle('done',k<=i)});tFill.style.width=(i<0?0:cs[i]-cs[0])+'px';bagger.style.left=cs[Math.max(i,0)]+'px'}
+  function setStage(i,auto){var s=STAGES[i];stEl.classList.add('has-sel');stBtns.forEach(function(b,k){b.setAttribute('aria-pressed',k===i)});
+    if(i!==curStage){bagger.classList.remove('hop');void bagger.offsetWidth;bagger.classList.add('hop')}curStage=i;placeTrack(i);
+    stBox.classList.remove('anim-in');void stBox.offsetWidth;stBox.classList.add('anim-in');stBox.innerHTML='<h3>'+s.h+'</h3><dl><dt>誰在做</dt><dd>'+s.who+'</dd><dt>花多少</dt><dd>'+s.cost+'</dd><dt>卡在哪</dt><dd>'+s.hard+'</dd></dl>';markNums(stBox)}
+  var autoT=null,userTouched=false;
+  stBtns.forEach(function(b,i){b.addEventListener('click',function(){userTouched=true;clearTimeout(autoT);setStage(i);document.getElementById('stCta').classList.add('done')})});
+  addEventListener('resize',function(){placeTrack(curStage)});
+  setStage(0);
+  // 捲到這裡時自動走一遍 1→4（使用者點過就停止）
+  new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();var k=0;
+    (function step(){if(userTouched)return;setStage(k);k++;if(k<STAGES.length)autoT=setTimeout(step,1700)})()},{threshold:.55}).observe(stEl);
+  var S2={'2025':[[['焚化',64.97,'65%','9,997 公噸','var(--burn)'],['回收再利用',24.42,'24%','3,758 公噸','var(--re)'],['掩埋',10.61,'11%','1,632 公噸','var(--bury)']],'2025 年全台清回 15,387 公噸。回收量跟竹木的清回量（3,862 公噸）差不多；寶特瓶、漁網、保麗龍加起來還不到 1,500 公噸。'],
+    port:[[['焚化或掩埋（官方未再細分）',91.75,'91.75%','4,476 公噸','var(--burn)'],['回收再利用',8.25,'8.25%','402.69 公噸','var(--re)']],'2025 年漁港廢棄物 4,879 公噸，只有 8.25% 被回收；其餘沒有回收的部分，官方沒有再分開統計焚化和掩埋。漁船帶回來的垃圾，最難回收。'],
+    '2020':[[['焚化或掩埋（官方未再細分）',93,'約 93%','','var(--burn)'],['回收再利用',7,'約 7%','','var(--re)']],'2020 年清回 15,134 公噸，只有約 7% 被回收。2025 年回收比例變高，主要是因為竹木改成回收，塑膠的情況沒有太大改變。']};
+  var split=document.getElementById('split'),slegend=document.getElementById('slegend');
+  function setS(k){var d=S2[k];document.querySelectorAll('#splitSeg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===k)});
+    split.innerHTML=d[0].map(function(p){return '<div style="flex-basis:'+p[1]+'%;background:'+p[4]+'">'+(p[1]>=14?p[2]:'')+'</div>'}).join('');
+    slegend.innerHTML=d[0].map(function(p){return '<li style="--cc:'+p[4]+'"><i></i><span>'+p[0]+(p[3]?'<small>'+p[3]+'</small>':'')+'</span><b>'+p[2]+'</b></li>'}).join('');
+    split.setAttribute('aria-label',d[0].map(function(p){return p[0]+' '+p[2]}).join('，'));document.getElementById('splitNote').textContent=d[1];requestAnimationFrame(fitAll)}
+  document.querySelectorAll('#splitSeg button').forEach(function(b){b.addEventListener('click',function(){setS(b.dataset.s)})});setS('2025');
 
   /* 再生公司 */
   var CO=[
@@ -2277,13 +2268,14 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     {tab:'齊輝×光寶・保麗龍',name:'齊輝環保 × 光寶科技',p:'foam',yes:true,badge:'已做成民生用品：鍵盤、滑鼠',take:'海廢保麗龍浮具（金門、澎湖）',how:'在島上用「減容貨櫃」把保麗龍溶掉、體積減少九成，再運回台灣做成塑膠粒',make:'少量混進新塑膠，做成電腦鍵盤、滑鼠外殼',cost:'最高。海廢保麗龍又髒又鹹，一般回收方法處理不了，要用比較貴的溶劑法',will:'中等，需要品牌願意買單',c:5,w:3},
     {tab:'台南業者・竹木',name:'台南市政府與在地業者',p:'bamboo',yes:false,badge:'不是民生用品：用在能源和農業',take:'廢棄蚵棚竹架、漂流木（台南一年 1,538 公噸）',how:'用大型機具打碎',make:'鍋爐燃料、肥料原料、土壤改良劑',cost:'較低。竹木材質單純、量大又集中',will:'高，政府和業者長期試驗後改成回收',c:2,w:3}
   ];
-  var coBox=document.getElementById('cobox');
+  var coTabs=document.getElementById('cotabs'),coBox=document.getElementById('cobox');
+  coTabs.innerHTML=CO.map(function(c){return '<button type="button" aria-pressed="false">'+c.tab+'</button>'}).join('');
+  var coBtns=[].slice.call(coTabs.children);
   function dots(n,w){var s='<div class="dots'+(w?' w':'')+'">';for(var i=0;i<5;i++)s+='<i'+(i<n?' class="f"':'')+'></i>';return s+'</div>'}
-  /* 四家公司直接並排，不用切換 */
-  coBox.innerHTML=CO.map(function(c,i){return '<article class="co2 card reveal" style="--d:'+(i*.08)+'s"><div class="frame">'+paint('0 0 220 104',PROD[c.p])+'</div>'+
-    '<h3>'+c.name+'</h3><span class="badge '+(c.yes?'yes':'no')+'">'+(c.yes?'✓ ':'')+c.badge+'</span><dl><dt>收什麼</dt><dd>'+c.take+'</dd><dt>做成什麼</dt><dd>'+c.make+'</dd><dt>成本</dt><dd>'+c.cost+'</dd></dl>'+
-    '<div class="meter"><span>成本壓力</span>'+dots(c.c)+'<span>投入意願</span>'+dots(c.w,1)+'</div></article>'}).join('');
-  [].forEach.call(coBox.children,function(x){io.observe(x)});
+  function setCo(i){var c=CO[i];coBtns.forEach(function(b,k){b.setAttribute('aria-pressed',k===i)});
+    coBox.innerHTML='<div class="co card anim-in"><div><div class="frame">'+paint('0 0 220 104',PROD[c.p])+'</div><div class="meter"><span>成本壓力</span>'+dots(c.c)+'<span>投入意願</span>'+dots(c.w,1)+'</div></div>'+
+      '<div><h3>'+c.name+'</h3><span class="badge '+(c.yes?'yes':'no')+'">'+(c.yes?'✓ ':'')+c.badge+'</span><dl><dt>收什麼</dt><dd>'+c.take+'</dd><dt>怎麼做</dt><dd>'+c.how+'</dd><dt>做成什麼</dt><dd>'+c.make+'</dd><dt>成本</dt><dd>'+c.cost+'</dd><dt>意願</dt><dd>'+c.will+'</dd></dl></div></div>'}
+  coBtns.forEach(function(b,i){b.addEventListener('click',function(){setCo(i);markNums(coBox)})});setCo(0);
 
   /* 計算機 */
   var r=['c1r','c2r','c3r'].map(function(id){var x=document.getElementById(id);x.setAttribute('autocomplete','off');x.value=x.defaultValue;return x});
@@ -2430,7 +2422,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
   var SCN={
     c1:{t:'第二天一早，小晴翻開袋子，拿起那個沾滿沙的寶特瓶。家裡的回收桶裡，也有一個一模一樣的瓶子。',
         q:'它跟回收桶裡的瓶子，差在哪裡？',
-        e:'原來差別不在瓶子本身，而是它落在哪裡、有沒有人管。袋子裡能回收的，也只有乾淨、單一、量多的那幾種。',
+        e:'原來差別不在瓶子本身，而是它最後落在哪裡、有沒有人管。',
         a:'<rect width="200" height="240" fill="url(#gSky)"/><path d="M0 108q50-8 100 0t100 0V240H0z" fill="url(#gSea)"/><path d="M0 160q60-16 200-4V240H0z" fill="url(#gSand)"/>'+
           '<rect x="200" width="200" height="240" fill="#efe6d4"/><rect x="200" y="186" width="200" height="54" fill="#d9c9a8"/><rect x="250" y="40" width="60" height="44" rx="4" fill="#cfe0de" stroke="#d9c9a8" stroke-width="6"/>'+
           '<g class="a-roll">'+place('bottle',40,170,.3,70)+'</g>'+
@@ -2482,7 +2474,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
           '<g class="a-rock">'+clearBag(30,150,.7)+'</g>'}
   };
   function qingFace(){return paint('0 0 60 60','<circle cx="30" cy="30" r="30" fill="#f6e7de"/><path d="M10 60q2-20 20-22q18 2 20 22z" fill="'+C.pink+'"/><circle cx="30" cy="26" r="12" fill="'+C.skin+'"/><path d="M17 26q0-17 13-16q14 0 14 16q-6-6-14-6q-7 0-13 6z" fill="#2e2a26"/>')}
-  ['c1','c3','c4','c5','c6','c7'].forEach(function(id,k){var sec=document.getElementById(id),s=SCN[id];if(!sec||!s)return;var h2=sec.querySelector('.h2');if(!h2)return;
+  ['c1','c2','c3','c4','c5','c6','c7'].forEach(function(id,k){var sec=document.getElementById(id),s=SCN[id];if(!sec||!s)return;var h2=sec.querySelector('.h2');if(!h2)return;
     var d=document.createElement('div');d.className='scene reveal';
     d.innerHTML='<div class="sc-art">'+paint('0 0 400 240',s.a,'',' preserveAspectRatio="xMidYMid slice"')+'</div><div class="sc-txt"><div class="sc-day"><span class="sc-av">'+qingFace()+'</span>小晴的筆記・第'+'一二三四五六七'[k]+'站</div><p>'+s.t+'</p><div class="sc-q">'+s.q+'</div></div>';
     h2.parentNode.insertBefore(d,h2.nextSibling);io.observe(d)});
@@ -2496,8 +2488,10 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
       if(n.nodeType===3){var fr=document.createDocumentFragment();Array.from(n.nodeValue).forEach(function(ch){if(/\s/.test(ch)){fr.appendChild(document.createTextNode(ch));return}var s=document.createElement('span');s.className='bc';s.style.setProperty('--i',i++);s.textContent=ch;fr.appendChild(s)});n.parentNode.replaceChild(fr,n)}
       else if(n.nodeType===1){n.classList.add('bc');n.style.setProperty('--i',i++)}})})(p)}
   function spawnBubbles(box){for(var b=0;b<12;b++){var s=document.createElement('span'),z=6+Math.random()*16;s.className='tbub';s.style.cssText='left:'+(5+Math.random()*90)+'%;width:'+z+'px;height:'+z+'px;--x:'+(Math.random()*50-25)+'px;animation-delay:'+(Math.random()*.7)+'s';box.appendChild(s);setTimeout(function(x){return function(){x.remove()}}(s),3000)}}
-  /* 小科普：直接展開，不用點 */
-  document.querySelectorAll('.tip').forEach(function(tp){tp.classList.add('open')});
+  document.querySelectorAll('.tip').forEach(function(tp){var p=tp.querySelector('p'),h=tp.querySelector('h4'),orig=null;
+    h.insertAdjacentHTML('afterend','<span class="tip-hint">點一下看答案</span>');tp.setAttribute('role','button');tp.tabIndex=0;tp.setAttribute('aria-expanded','false');
+    function toggle(){if(orig===null)orig=p.innerHTML;var o=!tp.classList.contains('open');tp.classList.toggle('open',o);tp.setAttribute('aria-expanded',o);if(o){p.innerHTML=orig;bubbleText(p);spawnBubbles(tp)}}
+    tp.addEventListener('click',toggle);tp.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}})});
 
   /* 跟著滾輪動：每個元素依「在畫面中的位置」得到 --p（-1～1），整頁依「捲動速度」得到 --v */
   var PX=[].slice.call(document.querySelectorAll('.kicker .no,.h2,.h3,.lead,.bagnote .ico,.tip .ico,.duo > .ph,.island svg,.stat b,.do .do-ico,.gn-ill,.gcard .gno,.book .frame,.vs .frame,.stage .frame'));
@@ -2509,7 +2503,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
       var p=((r2.top+r2.height/2)-vh/2)/(vh/2);el.style.setProperty('--p',Math.max(-1.2,Math.min(1.2,p)).toFixed(3))}
     if(Math.abs(vel)>.05)requestAnimationFrame(pxFrame);else{looping=false;root.style.setProperty('--v','0')}}
   if(!reduceMotion){addEventListener('scroll',function(){if(!looping){looping=true;requestAnimationFrame(pxFrame)}},{passive:true});requestAnimationFrame(pxFrame)}
-  addEventListener('load',function(){window.scrollTo(0,0)});
+  addEventListener('load',function(){placeTrack(curStage);window.scrollTo(0,0)});
   window.scrollTo(0,0);
   window.__pageReady=true;
 })();
