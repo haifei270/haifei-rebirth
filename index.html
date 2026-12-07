@@ -1943,8 +1943,8 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
   /* ---- 下潛：依捲動深度改變海水顏色 ---- */
   var sunEl=document.getElementById('sun'),sparks=[];for(var sp=0;sp<5;sp++){var spk=document.createElement('i');spk.className='sparkle';spk.setAttribute('aria-hidden','true');spk.style.cssText='left:'+(45+Math.random()*52)+'%;top:'+(2+Math.random()*38)+'%;animation-delay:'+(-Math.random()*3.2)+'s;animation-duration:'+(2.4+Math.random()*2)+'s';document.body.appendChild(spk);sparks.push(spk)}
   var oceanEl=document.getElementById('ocean'),raysEl=document.getElementById('rays'),bubEl=document.getElementById('bubbles'),meterEl=document.getElementById('meter'),zoneEl=document.getElementById('zone'),gaugeEl=document.querySelector('#depth .gauge i');
-  var STOPS_L=[[0,[247,251,252]],[.3,[234,245,247]],[.6,[214,236,240]],[1,[190,224,230]]];
-  var STOPS_D=[[0,[21,40,56]],[1,[15,31,45]]];
+  var STOPS_L=[[0,[247,251,252]],[.14,[226,243,246]],[.32,[184,226,232]],[.5,[112,178,192]],[.7,[47,117,133]],[1,[26,56,66]]];
+  var STOPS_D=[[0,[21,40,56]],[.5,[16,33,49]],[1,[8,19,31]]];
   for(var bi2=0;bi2<8;bi2++){var bb=document.createElement('i'),sz=4+Math.random()*12;bb.style.cssText='left:'+(Math.random()*100)+'%;width:'+sz+'px;height:'+sz+'px;animation-duration:'+(10+Math.random()*14)+'s;animation-delay:'+(-Math.random()*20)+'s';bubEl.appendChild(bb)}
   function lerpStops(st,p){for(var i=1;i<st.length;i++){if(p<=st[i][0]){var a=st[i-1],b=st[i],t=(p-a[0])/(b[0]-a[0]);return a[1].map(function(v,k){return Math.round(v+(b[1][k]-v)*t)})}}return st[st.length-1][1]}
   function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
