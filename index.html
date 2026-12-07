@@ -1186,6 +1186,19 @@ html{scroll-padding-top:96px}
 .back .judge{font-weight:700;font-size:15px;border-radius:10px;padding:4px 10px;margin:4px 0 8px;align-self:flex-start;background:rgba(255,255,255,.92)}
 .back .judge.ok{color:#2E9A78}.back .judge.no{color:#D9634A}
 .back .twist{font-size:14.5px;line-height:1.7;background:rgba(0,0,0,.18);border-radius:10px;padding:6px 10px;margin-bottom:8px;font-weight:700}
+/* 水淹轉場文字：放大，「出發！」用封面大標題字體 */
+.fl-text{font-family:"Noto Serif TC",var(--title),serif;font-weight:900;font-size:clamp(52px,9vw,110px);letter-spacing:.16em}
+.fl-text small{font-size:clamp(20px,2.4vw,28px);font-weight:500;margin-top:18px;letter-spacing:.18em}
+/* 圖鑑卡：點卡片就選取（紅框），不翻、不晃 */
+.flip.pick .pickmark{display:none}
+.flip.pick:not(.on):hover .inner{transform:none}
+.flip.pick.on:hover .inner{transform:rotateY(180deg)}
+.flip.pick .front{border:4px solid transparent;transition:border-color .2s,box-shadow .2s}
+.flip.pick:hover .front{border-color:rgba(217,83,74,.35)}
+.flip.pick.sel .front{border-color:#D9534A;box-shadow:0 0 0 2px #D9534A,0 10px 26px rgba(217,83,74,.28);transform:none}
+.flip.pick.sel .frame{filter:none}
+.flip.pick.sel .front h3::after{content:"　✕ 不能回收";font-size:.7em;color:#D9534A;font-weight:700}
+.dex-go .pill.again{background:var(--card);color:var(--brand);box-shadow:inset 0 0 0 2px var(--brand)}
 /* ===== 01–07 小晴的故事場景 ===== */
 .scene{--ink:var(--cink);display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center;max-width:900px;margin:10px auto 34px;padding:16px 28px 16px 16px;border-radius:20px;background:var(--card);color:var(--cink);box-shadow:var(--shadow)}
 .sc-art{border-radius:14px;overflow:hidden;aspect-ratio:400/240;background:#f3eee1}
@@ -2049,15 +2062,16 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     var cards=[].slice.call(el.children);cards.forEach(function(b){io.observe(b)});
     function upd(){var n=Object.keys(sel).filter(function(k){return sel[k]}).length;pk.textContent=n?'已選 '+n+' 張不能回收':'還沒選';}
     cards.forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.k;
-      if(done){b.classList.toggle('on');return}
+      if(done)return;
       sel[k]=!sel[k];b.classList.toggle('sel',sel[k]);b.setAttribute('aria-pressed',sel[k]);upd()})});
-    go.addEventListener('click',function(){if(done)return;done=true;go.disabled=true;go.textContent='已揭曉';el.classList.add('done');document.getElementById('dexCta').classList.add('done');
+    var shown=true;
+    go.addEventListener('click',function(){if(done){shown=!shown;cards.forEach(function(b,i){setTimeout(function(){b.classList.toggle('on',shown)},i*90)});go.textContent=shown?'全部翻回去 ↺':'再看一次答案 →';go.classList.toggle('again',!shown);return}done=true;go.textContent='全部翻回去 ↺';el.classList.add('done');document.getElementById('dexCta').classList.add('done');
       var right=0,fooled=[];
       cards.forEach(function(b,i){var k=b.dataset.k,ok=!!sel[k]===!!NO[k];if(ok)right++;else fooled.push(DEX[i].name);
         var j=b.querySelector('.judge');j.className='judge '+(ok?'ok':'no');j.textContent=(sel[k]?'你選了「不能回收」':'你覺得能回收')+(ok?'，答對 ✓':'，猜錯 ✗');
         setTimeout(function(){b.classList.add('on');b.setAttribute('aria-label',DEX[i].name+'：'+DEX[i].verdict)},i*140)});
       sc.textContent='答對 '+right+' / 6'+(right===6?'，完全沒被騙！':fooled.length?'。被騙到的：'+fooled.join('、'):'');
-      note.innerHTML='<strong>竹子和蚵殼</strong>看起來最像垃圾，其實材質單一、量又多，反而能回收；<strong>手搖杯</strong>看起來是塑膠，但杯子、封膜、吸管材質混雜，幾乎都送去燒。能不能回收，看的不是「像不像垃圾」，而是<strong>夠不夠乾淨、材質單一、數量夠多</strong>。卡片可以再點一下翻回來。';
+      note.innerHTML='<strong>竹子和蚵殼</strong>看起來最像垃圾，其實材質單一、量又多，反而能回收；<strong>手搖杯</strong>看起來是塑膠，但杯子、封膜、吸管材質混雜，幾乎都送去燒。能不能回收，看的不是「像不像垃圾」，而是<strong>夠不夠乾淨、材質單一、數量夠多</strong>。按上面的「全部翻回去」可以再看一次正面。';
       setTimeout(function(){note.classList.add('show')},cards.length*140+400)});
   })();
 
