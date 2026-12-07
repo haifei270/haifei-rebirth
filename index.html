@@ -333,7 +333,7 @@ dialog#coast::backdrop{background:rgba(30,35,30,.55)}
 .dots i.f{background:var(--burn)}
 .dots.w i.f{background:var(--re)}
 @media (max-width:760px){.co{grid-template-columns:1fr;gap:20px;padding:22px}}
-.walls{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}.walls.walls2{grid-template-columns:repeat(2,1fr);max-width:900px;margin-left:auto;margin-right:auto}
+.walls{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
 .wall{padding:22px;border-radius:14px;background:var(--card);box-shadow:var(--shadow)}
 .wall .w{font-family:var(--hand);font-size:34px;color:var(--burn);line-height:1.2}
 .wall p{font-size:14.5px;color:var(--ink);margin:8px 0 0;line-height:1.9}
@@ -809,7 +809,7 @@ dialog#coast.fin .m-ph,dialog#coast.fin .m-tabs,dialog#coast.fin .m-nav{display:
 .calc-out .out{grid-template-columns:1fr;margin-top:14px}
 .jar-note{font-size:14.5px;opacity:.85;margin:14px 0 0}
 /* 終章 */
-.end-box{margin-top:56px}.end-lab{font-size:14px;font-weight:700;letter-spacing:.24em;color:var(--onpanel2,#EDD750);margin-bottom:6px}.end-box .end-h{color:#f6f3ea;margin-top:0}
+.end-box{margin-top:0}
 .finale{display:none;text-align:center;margin-top:32px;padding-top:28px;border-top:1px solid rgba(255,255,255,.25)}
 .finale.show{display:block;animation:popIn .8s cubic-bezier(.2,.8,.2,1) both}
 .fin-line{font-family:var(--hand);font-size:clamp(21px,2.6vw,27px);line-height:1.9;color:#fff;margin:0 0 22px;letter-spacing:.06em}
@@ -1243,18 +1243,6 @@ body.deep{--mk:rgba(255,221,51,.32)}
 /* ===== 換行：避免單字落單 ===== */
 p,li,dd,blockquote,figcaption,.lead,.note,.bagnote{text-wrap:pretty}
 h1,h2,h3,h4,.h2,.h3,.rtitle,.wtitle,.kicker{text-wrap:balance}
-/* ===== 04 關鍵發現：回收的大多是竹木 ===== */
-.bigfind{max-width:900px;margin:44px auto 52px;padding:34px 40px 30px;border-radius:22px;background:var(--card);color:var(--cink);box-shadow:var(--shadow);text-align:center;border-top:6px solid var(--re)}
-.bf-lab{font-size:14px;font-weight:700;letter-spacing:.24em;color:var(--cgreen2)}
-.bigfind .bf-h{font-family:var(--hand);font-size:clamp(28px,3.8vw,42px);line-height:1.35;color:var(--cink);margin:10px 0 22px;letter-spacing:.06em}
-.bf-nums{display:flex;justify-content:center;align-items:center;gap:clamp(16px,4vw,48px);flex-wrap:wrap}
-.bf-n b{display:inline;font-family:var(--hand);font-size:clamp(48px,7vw,76px);line-height:1;color:var(--cc);font-variant-numeric:tabular-nums}
-.bf-n small{font-family:var(--hand);font-size:20px;color:var(--cc);margin-left:4px}
-.bf-n span{display:block;margin-top:8px;font-size:15px;line-height:1.6;color:var(--cmuted)}
-.bf-eq{font-size:clamp(40px,5vw,60px);color:var(--cmuted);font-weight:300}
-.bf-take{max-width:640px;margin:24px auto 0;font-size:17.5px;line-height:1.9;color:var(--cink)}
-.bf-take b{color:var(--burn)}
-@media (max-width:560px){.bigfind{padding:26px 18px 22px}.bf-eq{width:100%;line-height:1}}
 /* ===== 03 五區圓餅 ===== */
 .pie-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
 .pie-tabs button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:6px 14px 6px 8px;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .2s}
@@ -1361,7 +1349,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
       <a href="#c5"><i>05</i>再生</a>
       <a href="#c6"><i>06</i>破洞</a>
       <a href="#c7"><i>07</i>行動</a>
-
+      <a href="#end">終章</a>
     </div>
   </div>
   <div class="tn-track" aria-hidden="true">
@@ -1550,21 +1538,15 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     <div class="cta" id="stCta" data-ic="hand">點 1～4 每一關的卡片，看誰在做、花多少錢、卡在哪</div>
     <div class="stages" id="stages"></div>
     <div class="stagebox" id="stagebox" aria-live="polite"></div>
-    <div class="bigfind reveal">
-      <div class="bf-lab">第四站的關鍵發現</div>
-      <h3 class="bf-h">回收的 24%，大多是竹子和木頭</h3>
-      <div class="bf-nums">
-        <div class="bf-n" style="--cc:var(--re)"><b>3,758</b><small>公噸</small><span>2025 年全台海廢<br>被回收的總量</span></div>
-        <div class="bf-eq" aria-hidden="true">≈</div>
-        <div class="bf-n" style="--cc:#b08a55"><b>3,862</b><small>公噸</small><span>同一年清回的<br>竹子和木頭</span></div>
-      </div>
-      <p class="bf-take">回收量幾乎就等於竹木的量。寶特瓶、漁網、保麗龍這些塑膠海廢，清回來的全部加起來還<b>不到 1,500 公噸</b>，真正被回收的更少。</p>
-    </div>
+    <h3 class="h3">誰來清？四種海廢，由四個單位分頭負責</h3>
+    <div class="t"><p>第一關「撿拾」由誰出手，要看海廢在哪裡被發現。沙灘、海面、海底、漁港，各有各的負責單位。</p></div>
+    <div class="whogrid" id="whoGrid"></div>
+    <div class="t"><p class="wtake">四個單位分頭管理，統計也分開算。所以不同新聞裡的海廢數字，常常對不起來；民眾通報時，也常常不知道該找誰。</p></div>
     <div class="duo rev">
       <figure class="ph reveal" data-photo="incinerator"></figure>
       <div>
-        <h3 class="h3" style="margin-top:0">2020 和 2025：回收變多了，塑膠沒有變</h3>
-        <p class="note" style="margin:0 0 10px">先比較 2020 年（數據來自報導者）和 2025 年的全台結果。2025 年全台 15,387 公噸<b>已包含漁港清回的 4,879 公噸</b>；漁港的回收情形由漁業署統計，可以單獨切換查看。</p>
+        <h3 class="h3" style="margin-top:0">最後一關的結果：大多燒掉</h3>
+        <p class="note" style="margin:0 0 10px">先比較五年前（2020）和現在（2025）的全台結果；漁港廢棄物由漁業署另外統計，可單獨切換查看。</p>
         <div class="seg" role="group" aria-label="切換資料" id="splitSeg">
           <button type="button" data-s="2020" aria-pressed="false">全台・2020 年</button>
           <button type="button" data-s="2025" aria-pressed="true">全台・2025 年</button>
@@ -1575,7 +1557,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
         <p class="note" id="splitNote" style="margin:0"></p>
       </div>
     </div>
-    <div class="t"><div class="tip reveal" data-tip="trashbag"><div><div class="lab">小科普</div><h4>燒掉就沒事了嗎？</h4><p>焚化可以把垃圾體積縮小很多，但燒完還會剩下「底渣」和「飛灰」，還是要再處理或掩埋；燒塑膠也會排放二氧化碳。</p></div></div></div>
+    <div class="t"><div class="tip reveal" data-tip="trashbag"><div><div class="lab">小科普</div><h4>燒掉就沒事了嗎？</h4><p>焚化可以把垃圾體積縮小很多，但燒完還會剩下「底渣」和「飛灰」，還是要再處理或掩埋；燒塑膠也會排放二氧化碳。掩埋場如果蓋在海邊、垃圾又沒蓋好，颳風下雨時可能再被沖回海裡。</p></div></div></div>
   </div>
 </section>
 
@@ -1603,12 +1585,13 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
         <a class="pill line alli-link" href="https://mdrc.oca.gov.tw/" target="_blank" rel="noopener">前往海廢再生聯盟官網 ↗</a>
       </div>
     </div>
-    <h3 class="h3">技術做得到，為什麼還是難？兩道經濟的牆</h3>
-    <div class="t"><p>海廢能不能回收，第二站的三個條件（乾淨、單一、數量多）已經說明了。就算過了這一關，公司還要面對兩道錢的問題：</p></div>
-    <div class="walls walls2">
+    <h3 class="h3">為什麼海廢回收比一般回收難？三道牆</h3>
+    <div class="walls">
+      <div class="wall reveal"><div class="w">太髒</div><p>泡過海水、沾滿泥沙、長了藤壺。洗乾淨的錢，常常比材料本身還貴。</p></div>
       <div class="wall reveal"><div class="w">難運</div><p>保麗龍、浮球體積大卻沒什麼重量，一車載不了多少；從離島用船運回台灣，運費最傷。</p></div>
-      <div class="wall reveal"><div class="w">難賣</div><p>全新塑膠的價格很低，再生料成本反而比較高，沒人願意多付錢就賣不掉。所以買再生產品真的有幫助：有人買，公司才願意繼續收；政府也在推「友善海洋標章」，希望列入優先採購。</p></div>
+      <div class="wall reveal"><div class="w">難賣</div><p>全新塑膠的價格很低，再生料成本反而比較高。沒有人願意多付錢，做出來也賣不掉。</p></div>
     </div>
+    <div class="t"><div class="tip reveal" data-tip="bottle"><div><div class="lab">小科普</div><h4>買「海廢再生」產品，真的有幫助嗎？</h4><p>有。海廢回收卡在「做出來賣不掉」，有人買，公司才願意繼續收。政府也在推「友善海洋標章」，希望列入政府優先採購，讓再生產品有固定市場。不過最根本的，還是少用一次性塑膠。</p></div></div></div>
   </div>
 </section>
 
@@ -1639,7 +1622,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
           <div class="hlab">刺網標示查核結果</div>
           <div class="hbar" style="--cc:var(--re)"><span>標示清楚</span><div class="tk"><i data-w="90.55"></i></div><b>90.55%</b></div>
           <div class="hbar" style="--cc:var(--burn)"><span>沒標／模糊</span><div class="tk"><i data-w="9.45"></i></div><b>9.45%</b></div>
-          <p>政府要求刺網標上船名（實名制），漁網掉進海裡才追得到是誰的。但仍有近一成沒標或看不清楚，這些網子一旦遺失，就查不到主人。用來取代保麗龍的 EPP 浮具已用上 2 萬多顆，但它碎掉後一樣會變成塑膠微粒（什麼是塑膠微粒，見第一站小科普），目前還沒有國家標準。</p></div>
+          <p>政府要求刺網標上船名（實名制），漁網掉進海裡才追得到是誰的。但仍有近一成沒標或看不清楚，這些網子一旦遺失，就查不到主人。用來取代保麗龍的 EPP 浮具已用上 2 萬多顆，但它碎掉後一樣會變成塑膠微粒，目前還沒有國家標準。</p></div>
       </article>
       <article class="gcard reveal">
         <div class="gmedia" data-ill6="report"></div>
@@ -1648,7 +1631,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
           <div class="hlab">平均處理天數</div>
           <div class="hbar" style="--cc:var(--burn)"><span>被轉派</span><div class="tk"><i data-w="100"></i></div><b>6.86 天</b></div>
           <div class="hbar" style="--cc:var(--re)"><span>未轉派</span><div class="tk"><i data-w="71"></i></div><b>4.89 天</b></div>
-          <p>海岸、海面、海底、漁港分屬不同單位管理，統計也分開算，所以不同新聞裡的海廢數字常常對不起來，民眾通報時也常常不知道該找誰。因為搞不清楚該誰管，被轉派的通報平均要多等將近 2 天，垃圾也多在海邊放了 2 天。</p></div>
+          <p>因為搞不清楚該誰管，被轉派的通報平均要多等將近 2 天，垃圾也多在海邊放了 2 天。</p></div>
       </article>
       <article class="gcard reveal">
         <div class="gmedia" data-ill6="drone"></div>
@@ -1701,18 +1684,23 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
             <div class="jar-legend" aria-hidden="true"><span style="--c:#EDD750">寶特瓶</span><span style="--c:#f4b183">手搖杯</span><span style="--c:#B8E2E8">塑膠袋／餐具</span></div>
             <div class="out" aria-live="polite">
               <div><b id="o1">364</b><span>你一年可以少用的一次性塑膠（件）</span></div>
-              <div><b id="o2">8,500 萬</b><span>如果 1% 的台灣人（約 23.4 萬人）一起做</span></div>
+              <div><b id="o2">8,500 萬</b><span>如果 1% 的台灣人（約 23 萬人）一起做</span></div>
             </div>
           </div>
         </div>
         <p class="jar-note">罐子裡<b>每個小圖示＝每週少用 1 件</b>（一年就是 52 件）。拉哪一條，罐子裡就只會多出那一種。</p>
       </div>
-      <div class="tip" data-tip="cup"><div><div class="lab">小科普</div><h4>為什麼是「1% 的台灣人」？</h4><p>2025 年參與海廢清理的有 23 萬人次，相當於 1% 人口的參與規模（同一個人可能參加好幾次，所以不等於 23 萬人）。台灣 1% 的人口約 23.4 萬人。如果這麼多人都能在生活中少用一點塑膠，效果會比多撿好幾次還大。</p></div></div>
+      <div class="tip" data-tip="cup"><div><div class="lab">小科普</div><h4>為什麼是「1% 的台灣人」？</h4><p>2025 年參與海廢清理的有 23 萬人次，差不多是台灣人口的 1%。如果這些撿過垃圾的人，都能在生活中少用一點塑膠，效果會比多撿好幾次還大。</p></div></div>
     </div>
-    <!-- 原終章：併入第七站，當作行動清單的示範 -->
-    <div class="story-box end-box" id="end">
-      <div class="end-lab">小晴的示範・一個月後</div>
-      <h3 class="h3 end-h">小晴的下一袋：這一次，袋子輕了一點</h3>
+  </div>
+</section>
+
+<!-- ============ 終章 ============ -->
+<section id="end" class="after">
+  <div class="c">
+    <div class="story-box end-box">
+      <div class="kicker"><span class="no">終</span>終章・小晴的下一袋</div>
+      <h2 class="h2"><span>這一次，袋子輕了一點</span></h2>
       <div class="book">
         <div class="frame" id="endArt"></div>
         <div>
@@ -1863,7 +1851,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     var n=cur==='dark'?'light':'dark';root.setAttribute('data-theme',n);onScroll()});
   /* 頁首：章節目錄（液態玻璃外觀）＋走在跑條上的小烏龜 */
   var bar=document.getElementById('tnFill');
-  var STEPS=[['story','序章','小晴的一袋海廢'],['c1','第一站','這算海廢嗎？'],['c2','第二站','袋子裡有什麼？'],['c3','第三站','各地的袋子不一樣'],['c4','第四站','袋子去了哪裡？'],['c5','第五站','誰把它變回資源？'],['c6','第六站','還沒補上的洞'],['c7','第七站','下一袋可以更少']];
+  var STEPS=[['story','序章','小晴的一袋海廢'],['c1','第一站','這算海廢嗎？'],['c2','第二站','袋子裡有什麼？'],['c3','第三站','各地的袋子不一樣'],['c4','第四站','袋子去了哪裡？'],['c5','第五站','誰把它變回資源？'],['c6','第六站','還沒補上的洞'],['c7','第七站','下一袋可以更少'],['end','終章','小晴的下一袋']];
   var secs=STEPS.map(function(s){return document.getElementById(s[0])});
   var links=[].slice.call(document.querySelectorAll('#tnLinks a')),turtleEl=document.getElementById('turtle'),navEl=document.getElementById('topnav'),curStep=-2;
   function setStep(i){if(i===curStep)return;curStep=i;
@@ -1881,7 +1869,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
   /* 每一站最後：引導到下一站 */
   for(var si=1;si<STEPS.length-1;si++){(function(i){var sec=secs[i],box=sec.querySelector(':scope > .c');if(!box)return;
     var w=document.createElement('div');w.className='nextstop';
-    w.innerHTML='<span class="ns-lab">讀完了嗎？</span><button type="button" class="pill ns-btn">下一站：'+STEPS[i+1][1]+'｜'+STEPS[i+1][2]+' ↓</button>';
+    w.innerHTML='<span class="ns-lab">讀完了嗎？</span><button type="button" class="pill ns-btn">下一'+(i+1===STEPS.length-1?'章：終章':'站：'+STEPS[i+1][1])+'｜'+STEPS[i+1][2]+' ↓</button>';
     w.querySelector('button').addEventListener('click',function(){secs[i+1].scrollIntoView({behavior:'smooth'})});box.appendChild(w)})(si)}
   /* ---- 下潛：依捲動深度改變海水顏色 ---- */
   var sunEl=document.getElementById('sun'),sparks=[];for(var sp=0;sp<14;sp++){var spk=document.createElement('i');spk.className='sparkle';spk.setAttribute('aria-hidden','true');spk.style.cssText='left:'+(45+Math.random()*52)+'%;top:'+(2+Math.random()*38)+'%;animation-delay:'+(-Math.random()*3.2)+'s;animation-duration:'+(2.4+Math.random()*2)+'s';document.body.appendChild(spk);sparks.push(spk)}
@@ -1922,7 +1910,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     requestAnimationFrame(f)}
   /* 內文裡的數據自動加粗放大（有單位、或有千分位/小數的數字；年份不處理） */
   var NUM_RE=/(\d[\d,]*(?:\.\d+)?)(\s?)(公噸|公斤|萬人次|人次|艘次|億元|公里|噸|%|萬|億|艘|名|處|件|筆|天|次|顆)?/g;
-  var NUM_SKIP='script,style,svg,button,label,.dat,.big,.cu,.num,.stat,.wlegend,.rrow,.legend,.mini,.split,.hbar,.pin,.kicker,.h2,h1,.calc,.seg,.count,figcaption,.sources,.byline,footer,#depth,#toc,.verdict,.rcard,.jar-count,.ch-box,.fl-text,.rgrid,.slegend,.cta,.maphint,.pie-leg,.pie-c,.scene,.ns-xq,.bigfind';
+  var NUM_SKIP='script,style,svg,button,label,.dat,.big,.cu,.num,.stat,.wlegend,.rrow,.legend,.mini,.split,.hbar,.pin,.kicker,.h2,h1,.calc,.seg,.count,figcaption,.sources,.byline,footer,#depth,#toc,.verdict,.rcard,.jar-count,.ch-box,.fl-text,.rgrid,.slegend,.cta,.maphint,.pie-leg,.pie-c,.scene,.ns-xq';
   function markNums(root){if(!root)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),nodes=[],n;
     while((n=w.nextNode())){if(!/\d/.test(n.nodeValue))continue;var pe=n.parentElement;if(!pe||pe.closest(NUM_SKIP))continue;nodes.push(n)}
     nodes.forEach(function(node){var s=node.nodeValue,out=[],last=0,m,hit=false;NUM_RE.lastIndex=0;
@@ -2027,20 +2015,23 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
       cell.appendChild(g);el.appendChild(cell);io.observe(cell)})}
   var TYPES=[
     {k:'coast',c:'#b07a45',tag:'岸際',name:'海岸廢棄物',q:'沖上沙灘的垃圾，淨灘撿的就是它',what:'被海浪沖上沙灘、礫石灘的垃圾，以及遊客直接留在海邊的垃圾。',who:'環境部，由各縣市清潔隊執行，加上企業、學校的淨灘志工。',look:'寶特瓶、手搖杯、塑膠袋、漂流木，和大量分不出種類的碎塑膠。',num:'4,882 公噸',cap:'2025 年全台淨灘清回的量'},
-    {k:'float',c:'#4f7d92',tag:'海面',name:'海漂廢棄物',q:'還漂在海上，沒人看得到它',what:'還漂在海面上的保麗龍、寶特瓶、浮球，會跟著洋流越漂越遠。',who:'海洋委員會海洋保育署（海保署），加上漁船組成的「環保艦隊」順手撈回。',look:'浮在水面的保麗龍、浮球、寶特瓶，常聚成一條垃圾帶。',num:'4,174 公噸',cap:'2025 年全台撈回的海漂垃圾'},
-    {k:'seabed',c:'#3f6f5a',tag:'海底',name:'海底廢棄物',q:'沉在海底，纏住海龜和珊瑚',what:'沉在海床、纏在礁石上的垃圾，最多的是遺失的漁網，被叫做「幽靈漁網」。',who:'海保署，加上「潛海戰將」潛水員下海打撈。',look:'纏在礁石上的漁網、繩索，還有沉下去的輪胎和金屬。',num:'約 1,452 公噸',cap:'2025 年全台清回的海底垃圾（由全年總量扣除另外三類推算）'},
-    {k:'port',c:'#9a6a78',tag:'漁港',name:'漁港廢棄物',q:'漁船帶回港的垃圾，要放哪裡？',what:'漁船出海時產生、帶回港口的垃圾和廢漁具，先集中在漁港的「海廢暫置區」。',who:'農業部漁業署和地方政府。',look:'破漁網、斷繩子、保麗龍浮具，和漁船上產生的生活垃圾。',num:'4,879 公噸',cap:'2025 年全台漁港清回的廢棄物'}
+    {k:'float',c:'#4f7d92',tag:'海面',name:'海漂廢棄物',q:'還漂在海上，沒人看得到它',what:'還漂在海面上的保麗龍、寶特瓶、浮球，會跟著洋流越漂越遠。',who:'海洋委員會海洋保育署（海保署），加上 6,665 艘漁船組成的「環保艦隊」順手撈回。',look:'浮在水面的保麗龍、浮球、寶特瓶，常聚成一條垃圾帶。',num:'4,174 公噸',cap:'2025 年全台撈回的海漂垃圾'},
+    {k:'seabed',c:'#3f6f5a',tag:'海底',name:'海底廢棄物',q:'沉在海底，纏住海龜和珊瑚',what:'沉在海床、纏在礁石上的垃圾，最多的是遺失的漁網，被叫做「幽靈漁網」。',who:'海保署，加上 6,089 名「潛海戰將」潛水員下海打撈。',look:'纏在礁石上的漁網、繩索，還有沉下去的輪胎和金屬。',num:'63.27%',cap:'海底垃圾中漁具的比例（2020–2024）'},
+    {k:'port',c:'#9a6a78',tag:'漁港',name:'漁港廢棄物',q:'漁船帶回港的垃圾，要放哪裡？',what:'漁船出海時產生、帶回港口的垃圾和廢漁具，先集中在漁港的「海廢暫置區」。',who:'農業部漁業署和地方政府，全國已設 93 處海廢暫置區。',look:'破漁網、斷繩子、保麗龍浮具，和漁船上產生的生活垃圾。',num:'8.25%',cap:'2025 年漁港廢棄物中被回收的比例'}
   ];
   makeCards(document.getElementById('types'),TYPES,
     function(t){return '<div class="frame">'+paint('0 0 160 160',CARDSCN[t.k])+'</div><span class="tg">'+t.tag+'</span><h3>'+t.name+'</h3><div class="q">'+t.q+'</div>'},
-    function(t){return '<h3>'+t.name+'</h3><dl><dt>是什麼</dt><dd>'+t.what+'</dd><dt>常見的樣子</dt><dd>'+t.look+'</dd><dt>誰負責</dt><dd>'+t.who+'</dd><dt>關鍵數字</dt><dd><div class="big">'+t.num+'</div>'+t.cap+'</dd></dl>'},'typeCount','typesNote');
+    function(t){return '<h3>'+t.name+'</h3><dl><dt>是什麼</dt><dd>'+t.what+'</dd><dt>常見的樣子</dt><dd>'+t.look+'</dd><dt>關鍵數字</dt><dd><div class="big">'+t.num+'</div>'+t.cap+'</dd></dl>'},'typeCount','typesNote');
+  /* 04「誰來清」：四種海廢由不同單位負責 */
+  document.getElementById('whoGrid').innerHTML=TYPES.map(function(t){return '<div class="whocard reveal" style="--c:'+t.c+'"><div class="whoill">'+paint('0 0 160 160',CARDSCN[t.k],'',' preserveAspectRatio="xMidYMid slice"')+'</div><div class="whobody"><span class="tg">'+t.tag+'</span><h4>'+t.name+'</h4><p>'+t.who+'</p></div></div>'}).join('');
+  document.querySelectorAll('#whoGrid .whocard').forEach(function(x,i){x.style.setProperty('--d',(i*.1)+'s');io.observe(x)});
   var DEX=[
     {i:'bottle',c:'#4f7d92',name:'寶特瓶',verdict:'能回收',where:'各地都有，雲林最多（252 公噸）',ton:'678 公噸',to:'乾淨的進資源回收，做成再生聚酯粒，再織成衣服；碎掉、太髒的就燒掉。'},
     {i:'cup',c:'#b0654a',name:'手搖飲杯',verdict:'幾乎不能',where:'觀光海灘、河口最常見',ton:'約 40 億個',tl:'台灣一年用掉的一次性飲料杯（2021 年調查）',to:'杯子、封膜、吸管是不同材質，又沾滿飲料和沙，幾乎都送焚化。'},
-    {i:'foam',c:'#7d7393',name:'保麗龍浮具',verdict:'看情況',where:'外島最多',ton:'235 公噸',to:'又輕又髒、體積大，運送和清洗都很花錢；要先減容才有人收，沒處理到的大多燒掉。'},
-    {i:'net',c:'#3f6f5a',name:'廢漁網',verdict:'看情況',where:'外島與漁港最多，佔全台 54%',ton:'537 公噸',to:'材質單一的尼龍漁網可以拆回原料；混著繩子、鉛塊和泥沙的就很難回收。'},
+    {i:'foam',c:'#7d7393',name:'保麗龍浮具',verdict:'看情況',where:'外島最多，佔全台保麗龍的 56%',ton:'235 公噸',to:'在金門、澎湖先「減容」壓成磚，再運回台灣做成鍵盤、滑鼠；沒處理到的大多燒掉。'},
+    {i:'net',c:'#3f6f5a',name:'廢漁網',verdict:'看情況',where:'外島與漁港最多，佔全台 54%',ton:'537 公噸',to:'單一尼龍的漁網可以拆回原料，做成衣服；混著繩子、鉛塊和泥沙的就很難。'},
     {i:'bamboo',c:'#a07a3f',name:'竹子與漂流木',verdict:'能回收',where:'台南蚵棚竹架、台東颱風漂流木',ton:'3,862 公噸',to:'打碎後當燃料、肥料或改良土壤。2025 年清回的海廢裡，重量第一名就是它。'},
-    {i:'oyster',c:'#9a6a78',name:'蚵殼',verdict:'能回收',where:'彰化、雲林、嘉義、台南的養蚵區',ton:'約 10 萬公噸',tl:'台灣每年產生的廢棄蚵殼（水試所估計）',to:'材質單一、量又大，磨成粉就能再利用；但大部分還是被丟在路邊。'}
+    {i:'oyster',c:'#9a6a78',name:'蚵殼',verdict:'能回收',where:'彰化、雲林、嘉義、台南的養蚵區',ton:'約 10 萬公噸',tl:'台灣每年產生的廢棄蚵殼（水試所估計）',to:'磨成粉後混進回收塑膠抽成紗線，做成保暖的「海毛紗」襪子；但大部分還是被丟在路邊。'}
   ];
   DEX.forEach(function(d){d.ans=d.verdict==='能回收'?0:d.verdict==='看情況'?1:2});
   makeCards(document.getElementById('dex'),DEX,
@@ -2094,19 +2085,19 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
       q:'全台海漂垃圾撈回最多的縣市是？',o:['新北市','澎湖縣','台東縣'],a:0,ex:'新北市 2025 年撈回 2,191 公噸海漂垃圾，超過全台一半。'},
     west:{name:'西部海岸',short:'西部',area:'桃園、新竹、苗栗、台中、彰化、雲林、嘉義、台南',ton:5474.2,burn:4249.4,re:955.1,bury:269.7,mix:[['混合垃圾',3174.6],['竹木',1649.9],['寶特瓶',345.2],['漁具漁網',95],['保麗龍',76.3]],
       t1:'<p>西部是全台清回<strong>最多</strong>的海岸。光台南一年就清出 1,538 公噸竹木，大多是養蚵用的<strong>蚵棚竹架</strong>；雲林撿回的寶特瓶有 252 公噸，全台最多。</p><p><strong>跟產業的關係：</strong>彰化到台南是牡蠣養殖重鎮，竹架、蚵繩、保麗龍浮具定期汰換；台中港的船舶垃圾一年也有 825 公噸。</p>',
-      t2:'西部 <strong>78% 被燒掉</strong>、17% 回收。台南近年和業者合作，把竹架打碎做燃料、肥料和改良土壤，是西部回收量的主力。',
+      t2:'西部 <strong>78% 被燒掉</strong>、17% 回收。台南近年和業者合作，把竹架打碎做燃料、肥料和改良土壤，是西部回收量的主力；蚵殼可以做成「海毛紗」，蚵繩可以送台化做再生尼龍。',
       q:'西部海岸清回的海廢中，除了混合垃圾，重量最多的是？',o:['寶特瓶','竹子和木頭','保麗龍'],a:1,ex:'西部清回 1,650 公噸竹木，其中台南就佔 1,538 公噸，大多是蚵棚竹架。'},
     south:{name:'南部海岸',short:'南部',area:'高雄市、屏東縣（含小琉球）',ton:2043.5,burn:1556.9,re:452.2,bury:34.4,mix:[['混合垃圾',1536.4],['竹木',276.3],['寶特瓶',69.3],['漁具漁網',27.8],['保麗龍',13.8]],
       t1:'<p>南部的海廢很多來自<strong>港口與漁港</strong>：高雄的岸上垃圾桶一年收了 912 公噸、漁船帶回 523 公噸。屏東則以淨灘為主，一年 547 公噸。</p><p><strong>跟產業的關係：</strong>高雄有全台最大的商港和遠洋漁業基地，漁具耗損是日常；小琉球和墾丁的觀光人潮也帶來大量一次性垃圾。</p>',
-      t2:'南部 <strong>76% 被燒掉</strong>、22% 回收。港口和漁船帶回的垃圾大多混在一起，只有分類乾淨的漁網、竹木比較有機會回收（誰在收，見第五站）。',
+      t2:'南部 <strong>76% 被燒掉</strong>、22% 回收。高雄、屏東的漁網可以送到嘉義的台化工廠，拆回尼龍原料做成衣服；但收購海廢的價錢，跟賣出再生尼龍差不多，業者做得很辛苦。',
       q:'高雄清回的海廢，最多來自哪裡？',o:['淨灘活動','岸上的垃圾桶和漁船','海底打撈'],a:1,ex:'高雄 2025 年岸上垃圾桶收了 912 公噸、漁船帶回 523 公噸，淨灘只有 15 公噸。'},
     east:{name:'東部海岸',short:'東部',area:'宜蘭縣、花蓮縣、台東縣（含綠島、蘭嶼）',ton:1071.4,burn:118.7,re:110.8,bury:841.9,mix:[['竹木',673.8],['混合垃圾',264.9],['寶特瓶',43.7],['漁具漁網',19.5],['保麗龍',3.5]],
       t1:'<p>東部清回的海廢有 <strong>63% 是竹子和漂流木</strong>，台東一年就有 524 公噸。颱風豪雨把山上的樹沖進河裡，再被海浪推回沙灘。</p><p><strong>跟產業的關係：</strong>東部以觀光為主，海灘乾不乾淨直接影響遊客。漂流木體積大，往往要出動機具才搬得動。</p>',
-      t2:'東部和其他地方很不一樣：<strong>79% 被掩埋</strong>（台東一年掩埋 599 公噸），大多是颱風帶來的漂流木和竹子。掩埋場蓋在海邊會帶來什麼問題，詳見第六站。',
+      t2:'東部和其他地方很不一樣：<strong>79% 被掩埋</strong>（台東一年掩埋 599 公噸）。問題是有些掩埋場就在海邊，台東成功鎮掩埋場還有 1,018 公噸垃圾裸露，颳風下雨可能又流回海裡。',
       q:'東部清回的海廢，大部分最後被怎麼處理？',o:['焚化','掩埋','回收再利用'],a:1,ex:'東部 79% 的海廢被掩埋，是五區中唯一以掩埋為主的地區。'},
     islands:{name:'外島',short:'外島',area:'澎湖縣、金門縣、連江縣（馬祖）',ton:2727.1,burn:558.6,re:1734.6,bury:434,mix:[['混合垃圾',1282.8],['竹木',729.5],['漁具漁網',291.1],['寶特瓶',187.6],['保麗龍',132.5]],
       t1:'<p>外島四面環海，季風和洋流帶來大量<strong>境外漂來的垃圾</strong>：澎湖一年撈回 1,094 公噸海漂垃圾，馬祖淨灘清回 1,002 公噸。全台清回的保麗龍有 56%、漁網有 54% 來自外島。</p><p><strong>跟產業的關係：</strong>外島靠漁業、養殖和觀光，但島上沒有大型處理廠，垃圾只能用船運回台灣。</p>',
-      t2:'外島反而是<strong>回收比例最高</strong>的地區，64% 回收再利用，澎湖一地就回收了 929 公噸。外島的保麗龍和漁網量大、種類集中，比較容易整批送去再生（怎麼處理，見第五站）。',
+      t2:'外島反而是<strong>回收比例最高</strong>的地區，64% 回收再利用，澎湖一地就回收了 929 公噸。近年金門、澎湖設置了保麗龍「減容貨櫃」，漁網也集中送去再生，讓更多海廢不必直接燒掉。',
       q:'全台清回的保麗龍，有多少來自外島？',o:['不到一成','大約三成','超過一半'],a:2,ex:'外島清回 132.5 公噸保麗龍，佔全台 235 公噸的 56%。'}
   };
 
@@ -2170,7 +2161,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
   document.querySelectorAll('.cta[data-ic]').forEach(function(e){e.insertAdjacentHTML('afterbegin',ic(e.dataset.ic))});
   var FCOL={burn:'var(--burn)',re:'var(--re)',bury:'var(--bury)'};
   /* 圓餅（甜甜圈）圖：點區域按鈕切換 */
-  var PIE=keys.map(function(k){return [k,R[k],colors[k],regIcon[k]]});
+  var PIE=[['all',{short:'全台',name:'全台合計',ton:15387,burn:9997,re:3758,bury:1632},'#2F7585','pin']].concat(keys.map(function(k){return [k,R[k],colors[k],regIcon[k]]}));
   var PR=70,PC=2*Math.PI*PR;
   rchart.innerHTML='<div class="pie-tabs" role="group" aria-label="選擇地區">'+PIE.map(function(p,i){return '<button type="button" style="--c:'+p[2]+'" aria-pressed="'+(i===0)+'">'+(p[0]==='all'?'':'<span class="pti">'+ic(p[3])+'</span>')+p[1].short+'</button>'}).join('')+'</div>'+
     '<div class="pie-wrap"><div class="pie"><svg viewBox="0 0 200 200" role="img" id="pieSvg"><circle cx="100" cy="100" r="'+PR+'" fill="none" stroke="var(--card2)" stroke-width="32"/>'+
@@ -2234,10 +2225,10 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
 
   /* 後端四關 */
   var STAGES=[
-    {n:'撿拾',h:'第一關：撿拾',who:'志工、清潔隊、雇工、漁民，各自負責不同的海岸和海域。',cost:'雇工清理用了 14 萬人次；大型垃圾還要出動機具 9,357 輛次。',hard:'如果撿的時候沒分類，寶特瓶跟髒垃圾混在一起，後面就只能一起燒。'},
+    {n:'撿拾',h:'第一關：撿拾',who:'志工、清潔隊、雇工、漁民。2025 年全台清理 42,729 次、23 萬人次參與。',cost:'雇工清理用了 14 萬人次；大型垃圾還要出動機具 9,357 輛次。',hard:'如果撿的時候沒分類，寶特瓶跟髒垃圾混在一起，後面就只能一起燒。'},
     {n:'暫放',h:'第二關：暫放',who:'漁港「海廢暫置區」（全國 93 處）或海岸集中點，由地方政府管理。',cost:'場地和管理由地方政府負擔，漁業署另有補助。',hard:'偏遠海岸和離島常一放好幾週，颳風下雨時，堆著的垃圾可能又被吹回海裡。'},
-    {n:'載運',h:'第三關：載運',who:'鄉鎮清潔隊，或政府委託的清運業者。',cost:'保麗龍又大又輕、一車載不了多少，離島還要用船運，運費最貴。',hard:'外島沒有大型處理廠，所有垃圾都要用船運回台灣。'},
-    {n:'處理',h:'第四關：處理',who:'焚化廠、掩埋場，以及少數願意收海廢的回收再生公司。',cost:'由各縣市付焚化和掩埋的處理費；回收要看有沒有業者願意收。',hard:'混雜又髒的海廢，最後幾乎都進了焚化爐。'}
+    {n:'載運',h:'第三關：載運',who:'鄉鎮清潔隊，或政府委託的清運業者。',cost:'環境部 2020–2025 年海岸清潔編列約 4.13 億元。保麗龍又大又輕、離島要用船運，運費最貴。',hard:'外島沒有大型處理廠，所有垃圾都要用船運回台灣。'},
+    {n:'處理',h:'第四關：處理',who:'焚化廠、掩埋場，以及少數願意收海廢的回收再生公司。',cost:'2025 年焚化 9,997 公噸、掩埋 1,632 公噸、回收 3,758 公噸。',hard:'回收廠只想收乾淨、單一材質的東西；混雜又髒的海廢，最後幾乎都進了焚化爐。'}
   ];
   var stEl=document.getElementById('stages'),stBox=document.getElementById('stagebox');
   stEl.innerHTML=STAGES.map(function(s,i){return '<button type="button" class="stage reveal" style="--d:'+(i*.12)+'s" aria-pressed="false"><span class="n" aria-hidden="true">'+(i+1)+'</span><div class="frame">'+paint('0 0 140 140',STG[i])+'</div><b>'+(i+1)+'　'+s.n+'</b></button>'}).join('');
@@ -2260,9 +2251,9 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
   // 捲到這裡時自動走一遍 1→4（使用者點過就停止）
   new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();var k=0;
     (function step(){if(userTouched)return;setStage(k);k++;if(k<STAGES.length)autoT=setTimeout(step,1700)})()},{threshold:.55}).observe(stEl);
-  var S2={'2025':[[['焚化',64.97,'65%','9,997 公噸','var(--burn)'],['回收再利用',24.42,'24%','3,758 公噸','var(--re)'],['掩埋',10.61,'11%','1,632 公噸','var(--bury)']],'2025 年全台清回 15,387 公噸（含漁港）。回收比 2020 年多，主要是竹木改成回收，塑膠的情況沒有太大改變。'],
+  var S2={'2025':[[['焚化',64.97,'65%','9,997 公噸','var(--burn)'],['回收再利用',24.42,'24%','3,758 公噸','var(--re)'],['掩埋',10.61,'11%','1,632 公噸','var(--bury)']],'2025 年全台清回 15,387 公噸。回收量跟竹木的清回量（3,862 公噸）差不多；寶特瓶、漁網、保麗龍加起來還不到 1,500 公噸。'],
     port:[[['焚化或掩埋（官方未再細分）',91.75,'91.75%','4,476 公噸','var(--burn)'],['回收再利用',8.25,'8.25%','402.69 公噸','var(--re)']],'2025 年漁港廢棄物 4,879 公噸，只有 8.25% 被回收；其餘沒有回收的部分，官方沒有再分開統計焚化和掩埋。漁船帶回來的垃圾，最難回收。'],
-    '2020':[[['焚化或掩埋（官方未再細分）',93,'約 93%','','var(--burn)'],['回收再利用',7,'約 7%','','var(--re)']],'2020 年清回 15,134 公噸，只有約 7% 被回收（數據來自報導者）。']};
+    '2020':[[['焚化或掩埋（官方未再細分）',93,'約 93%','','var(--burn)'],['回收再利用',7,'約 7%','','var(--re)']],'2020 年清回 15,134 公噸，只有約 7% 被回收。2025 年回收比例變高，主要是因為竹木改成回收，塑膠的情況沒有太大改變。']};
   var split=document.getElementById('split'),slegend=document.getElementById('slegend');
   function setS(k){var d=S2[k];document.querySelectorAll('#splitSeg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===k)});
     split.innerHTML=d[0].map(function(p){return '<div style="flex-basis:'+p[1]+'%;background:'+p[4]+'">'+(p[1]>=14?p[2]:'')+'</div>'}).join('');
@@ -2275,7 +2266,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     {tab:'台化・漁網',name:'台灣化學纖維（台化）',p:'net',yes:true,badge:'已做成民生用品：衣服、布料',take:'廢漁網、蚵繩（嘉義新港廠，規劃每月約 600 噸）',how:'用化學方法把尼龍漁網「拆」回最原始的原料（己內醯胺），再抽成新的尼龍絲',make:'由關係企業福懋織成環保布料，做成機能衣、運動服',cost:'收購一噸海廢的價錢，跟賣出再生尼龍粒差不多，幾乎沒賺頭',will:'有意願，曾在金門、小琉球提高收購價、設回收點',c:4,w:4},
     {tab:'誠佳科紡・蚵殼',name:'誠佳科紡',p:'oyster',yes:true,badge:'已做成民生用品：襪子、衣物',take:'廢棄蚵殼（每年約 100 公噸）',how:'把蚵殼磨成非常細的粉，混進回收寶特瓶做成的塑膠，再抽成紗線',make:'「海毛紗」（SEAWOOL），保暖、抗菌，彰化品牌做成運動襪販售',cost:'蚵殼取得容易，成本相對低；但收得到的蚵殼只有一小部分',will:'很高，自創品牌並授權給其他廠商',c:3,w:5},
     {tab:'齊輝×光寶・保麗龍',name:'齊輝環保 × 光寶科技',p:'foam',yes:true,badge:'已做成民生用品：鍵盤、滑鼠',take:'海廢保麗龍浮具（金門、澎湖）',how:'在島上用「減容貨櫃」把保麗龍溶掉、體積減少九成，再運回台灣做成塑膠粒',make:'少量混進新塑膠，做成電腦鍵盤、滑鼠外殼',cost:'最高。海廢保麗龍又髒又鹹，一般回收方法處理不了，要用比較貴的溶劑法',will:'中等，需要品牌願意買單',c:5,w:3},
-    {tab:'台南業者・竹木',name:'台南市政府與在地業者',p:'bamboo',yes:false,badge:'不是民生用品：用在能源和農業',take:'廢棄蚵棚竹架、漂流木',how:'用大型機具打碎',make:'鍋爐燃料、肥料原料、土壤改良劑',cost:'較低。竹木材質單純、量大又集中',will:'高，政府和業者長期試驗後改成回收',c:2,w:3}
+    {tab:'台南業者・竹木',name:'台南市政府與在地業者',p:'bamboo',yes:false,badge:'不是民生用品：用在能源和農業',take:'廢棄蚵棚竹架、漂流木（台南一年 1,538 公噸）',how:'用大型機具打碎',make:'鍋爐燃料、肥料原料、土壤改良劑',cost:'較低。竹木材質單純、量大又集中',will:'高，政府和業者長期試驗後改成回收',c:2,w:3}
   ];
   var coTabs=document.getElementById('cotabs'),coBox=document.getElementById('cobox');
   coTabs.innerHTML=CO.map(function(c){return '<button type="button" aria-pressed="false">'+c.tab+'</button>'}).join('');
