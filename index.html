@@ -1199,6 +1199,23 @@ html{scroll-padding-top:96px}
 .flip.pick.sel .frame{filter:none}
 .flip.pick.sel .front h3::after{content:"　✕ 不能回收";font-size:.7em;color:#D9534A;font-weight:700}
 .dex-go .pill.again{background:var(--card);color:var(--brand);box-shadow:inset 0 0 0 2px var(--brand)}
+/* ===== 翻卡背面：白底＋上緣細色邊，只用小標籤標示狀態 ===== */
+.flip .back{--ink:var(--cink);--muted:var(--cmuted);background:var(--card);color:var(--cink);border-top:5px solid var(--c);box-shadow:inset 0 0 0 1px var(--cline),var(--shadow)}
+.flip .back h3{color:var(--cink)}
+.flip .back dt{color:var(--cmuted);opacity:1;font-weight:700}
+.flip .back dd{color:var(--cink)}
+.flip .back .big{color:var(--cgreen)}
+.flip .back dl dt:last-of-type{border-top-color:var(--cline)}
+.flip .back .dat{color:var(--cgreen);text-decoration:none}
+.flip .back .verdict{background:var(--c);color:#fff}
+/* 圖鑑卡：上緣與標籤依答案上色（能回收＝主色、看情況＝灰、幾乎不能＝橘紅） */
+.flip .back.v0{--c:var(--brand)}
+.flip .back.v1{--c:#8C9BA3}
+.flip .back.v2{--c:#D9634A}
+.flip .back .judge{background:transparent;padding:0;margin:2px 0 8px}
+.flip .back .judge.ok{color:var(--cgreen)}
+.flip .back .judge.no{color:#D9634A}
+.flip .back .twist{background:var(--card2);color:var(--cink);font-weight:500;border-radius:10px}
 /* ===== 01–07 小晴的故事場景 ===== */
 .scene{--ink:var(--cink);display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center;max-width:900px;margin:10px auto 34px;padding:16px 28px 16px 16px;border-radius:20px;background:var(--card);color:var(--cink);box-shadow:var(--shadow)}
 .sc-art{border-radius:14px;overflow:hidden;aspect-ratio:400/240;background:#f3eee1}
@@ -2057,7 +2074,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     var sel={},done=false;
     el.innerHTML=DEX.map(function(t,i){var no=!!NO[t.i];return '<button type="button" class="flip pick reveal" style="--c:'+t.c+';--d:'+(i%3*.1)+'s" aria-pressed="false" data-k="'+t.i+'"><div class="inner">'+
       '<div class="face front"><div class="frame">'+obj(t.i)+'</div><h3 style="margin-top:14px">'+t.name+'</h3><div class="pickmark"><span class="pm-box"></span><span class="pm-t">不能回收</span></div></div>'+
-      '<div class="face back"><span class="verdict">'+t.verdict+(t.verdict==='看情況'?'：大多燒掉':'')+'</span><h3>'+t.name+'</h3><div class="judge"></div>'+(TWIST[t.i]?'<div class="twist">反差｜'+TWIST[t.i]+'</div>':'')+
+      '<div class="face back v'+(NO[t.i]?(t.verdict==='看情況'?1:2):0)+'"><span class="verdict">'+t.verdict+(t.verdict==='看情況'?'：大多燒掉':'')+'</span><h3>'+t.name+'</h3><div class="judge"></div>'+(TWIST[t.i]?'<div class="twist">反差｜'+TWIST[t.i]+'</div>':'')+
       '<dl><dt>最後變成什麼</dt><dd>'+t.to+'</dd><dt>'+(t.tl||'2025 年全台清回')+'</dt><dd><div class="big">'+t.ton+'</div></dd></dl></div></div></button>'}).join('');
     var cards=[].slice.call(el.children);cards.forEach(function(b){io.observe(b)});
     function upd(){var n=Object.keys(sel).filter(function(k){return sel[k]}).length;pk.textContent=n?'已選 '+n+' 張不能回收':'還沒選';}
