@@ -1220,6 +1220,26 @@ html{scroll-padding-top:96px}
 .front .tg,.whocard .tg{background:var(--brand)}
 .flip:not(.pick) .back{border-top-color:var(--brand)}
 .flip:not(.pick) .back .verdict{background:var(--brand)}
+/* ===== 配色第四步：黃色只留給螢光筆重點和關鍵數字 ===== */
+.tn-fill{background:linear-gradient(90deg,var(--main),var(--brand))}
+:root[data-theme="dark"] .tn-links a.on i{color:#B8E2E8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tn-links a.on i{color:#B8E2E8}}
+.cta svg,.maphint svg{color:#fff}
+@keyframes pinBlink{0%,100%{box-shadow:0 3px 10px rgba(21,40,56,.3),0 0 0 0 rgba(184,226,232,.95)}60%{box-shadow:0 3px 10px rgba(21,40,56,.3),0 0 0 12px rgba(184,226,232,0)}}
+@keyframes picoBlink{50%{background:#B8E2E8;color:#24424A}}
+/* 第六站深色面板：互動元件改淺青，只有算出來的數字維持黃色 */
+.act .tip{--green2:#B8E2E8}
+.act .h3.act-h3::before{background:#B8E2E8}
+.do .do-ok,.do-count{color:#B8E2E8}
+.do[aria-pressed=true]{background:rgba(184,226,232,.12);box-shadow:inset 0 0 0 2px #B8E2E8}
+.calc label b{background:#B8E2E8;color:var(--panelB)}
+.calc input[type=range]{background:linear-gradient(90deg,#7FB8C2 0,#B8E2E8 var(--fill,20%),rgba(255,255,255,.2) var(--fill,20%),rgba(255,255,255,.2) 100%)}
+.calc input[type=range]::-webkit-slider-thumb{background:#fff radial-gradient(circle,#B8E2E8 0 7px,#fff 8px);border-color:#B8E2E8}
+.calc input[type=range]::-moz-range-thumb{background:#fff radial-gradient(circle,#B8E2E8 0 7px,#fff 8px);border-color:#B8E2E8}
+.calc input[type=range]:focus-visible{box-shadow:inset 0 2px 5px rgba(0,0,0,.25),0 0 0 3px #B8E2E8}
+.jar-count{color:#fff}
+.jar i{color:#B8E2E8}
+.out b{color:var(--accent)}
 /* ===== 01–07 小晴的故事場景 ===== */
 .scene{--ink:var(--cink);display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center;max-width:900px;margin:10px auto 34px;padding:16px 28px 16px 16px;border-radius:20px;background:var(--card);color:var(--cink);box-shadow:var(--shadow)}
 .sc-art{border-radius:14px;overflow:hidden;aspect-ratio:400/240;background:#f3eee1}
@@ -1730,7 +1750,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
           <div class="calc-out">
             <div class="jar-count" id="jarCount" aria-hidden="true"></div>
             <div class="jar" id="jar" aria-hidden="true"></div>
-            <div class="jar-legend" aria-hidden="true"><span style="--c:#EDD750">寶特瓶</span><span style="--c:#f4b183">手搖杯</span><span style="--c:#B8E2E8">塑膠袋／餐具</span></div>
+            <div class="jar-legend" aria-hidden="true"><span style="--c:#FFFFFF">寶特瓶</span><span style="--c:#B8E2E8">手搖杯</span><span style="--c:#7FB8C2">塑膠袋／餐具</span></div>
             <div class="out" aria-live="polite">
               <div><b id="o1">364</b><span>你一年可以少用的一次性塑膠（件）</span></div>
               <div><b id="o2">8,500 萬</b><span>如果 1% 的台灣人（約 23 萬人）一起做</span></div>
@@ -2344,7 +2364,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
   IC.cup='<path d="M6 7h12l-1.6 14.5H7.6z" fill="currentColor"/><rect x="5" y="4.5" width="14" height="3" rx="1" fill="currentColor"/><path d="M13 4.5l3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
   IC.bag='<path d="M4.5 8.5h15l1 13h-17z" fill="currentColor"/><path d="M9 8.5V6.5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="2" fill="none"/>';
   /* 罐子：每個圖示＝每週少用 1 件；三條滑軌各自對應一種圖示，拉哪條只增減那一種 */
-  var jar=document.getElementById('jar'),jarKinds=['bottle','cup','bag'],jarCols=['#EDD750','#f4b183','#B8E2E8'];
+  var jar=document.getElementById('jar'),jarKinds=['bottle','cup','bag'],jarCols=['#FFFFFF','#B8E2E8','#7FB8C2'];
   function fillJar(counts){var changed=false;
     counts.forEach(function(n,t){var have=[].slice.call(jar.querySelectorAll('i[data-t="'+t+'"]'));
       while(have.length<n){var it=document.createElement('i');it.dataset.t=t;it.style.color=jarCols[t];it.innerHTML=ic(jarKinds[t]);it.style.animationDelay=(have.length%5*60)+'ms';
