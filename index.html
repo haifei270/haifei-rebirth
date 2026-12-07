@@ -1216,6 +1216,10 @@ html{scroll-padding-top:96px}
 .flip .back .judge.ok{color:var(--cgreen)}
 .flip .back .judge.no{color:#D9634A}
 .flip .back .twist{background:var(--card2);color:var(--cink);font-weight:500;border-radius:10px}
+/* ===== 配色第二步：非圖表的地方不用分類色，一律主色 ===== */
+.front .tg,.whocard .tg{background:var(--brand)}
+.flip:not(.pick) .back{border-top-color:var(--brand)}
+.flip:not(.pick) .back .verdict{background:var(--brand)}
 /* ===== 01–07 小晴的故事場景 ===== */
 .scene{--ink:var(--cink);display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center;max-width:900px;margin:10px auto 34px;padding:16px 28px 16px 16px;border-radius:20px;background:var(--card);color:var(--cink);box-shadow:var(--shadow)}
 .sc-art{border-radius:14px;overflow:hidden;aspect-ratio:400/240;background:#f3eee1}
