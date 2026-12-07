@@ -1168,6 +1168,24 @@ html{scroll-padding-top:96px}
 .wlegend li{grid-template-columns:40px 1fr auto}
 .wlegend .lic{width:38px;height:38px}
 @media (max-width:900px){.waffle-wrap{grid-template-columns:1fr}.waffle{max-width:420px;margin:0 auto}}
+/* 圖鑑：選「不能回收」→ 一次揭曉 */
+.flip.pick .front{transition:box-shadow .25s,transform .25s}
+.flip.pick .pickmark{margin-top:auto;align-self:center;display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 10px;border-radius:999px;border:1.5px dashed var(--cline);color:var(--cmuted);font-weight:700;font-size:16px;letter-spacing:.08em;transition:all .2s}
+.flip.pick .pm-box{width:24px;height:24px;border-radius:7px;border:2px solid currentColor;display:grid;place-items:center;font-size:15px;line-height:1}
+.flip.pick:hover .pickmark{border-color:var(--burn);color:var(--burn)}
+.flip.pick.sel .front{box-shadow:0 0 0 4px var(--burn),var(--shadow);transform:translateY(-4px)}
+.flip.pick.sel .pickmark{border-style:solid;border-color:var(--burn);background:var(--burn);color:#fff}
+.flip.pick.sel .pm-box{background:#fff;color:var(--burn);border-color:#fff}
+.flip.pick.sel .pm-box::after{content:"✕";font-weight:900}
+.flip.pick.sel .frame{filter:saturate(.7)}
+.dex-go{display:flex;justify-content:center;align-items:center;gap:18px;margin:24px 0 0;flex-wrap:wrap}
+.dex-go span{font-size:16px;color:var(--muted)}
+.dex-go .pill{font-size:17px;padding:12px 30px}
+.dex-go .pill:disabled{opacity:.55;cursor:default}
+.dex-score{text-align:center;font-size:19px!important;font-weight:700;color:var(--ink)}
+.back .judge{font-weight:700;font-size:15px;border-radius:10px;padding:4px 10px;margin:4px 0 8px;align-self:flex-start;background:rgba(255,255,255,.92)}
+.back .judge.ok{color:#2E9A78}.back .judge.no{color:#D9634A}
+.back .twist{font-size:14.5px;line-height:1.7;background:rgba(0,0,0,.18);border-radius:10px;padding:6px 10px;margin-bottom:8px;font-weight:700}
 /* ===== 01–07 小晴的故事場景 ===== */
 .scene{--ink:var(--cink);display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:center;max-width:900px;margin:10px auto 34px;padding:16px 28px 16px 16px;border-radius:20px;background:var(--card);color:var(--cink);box-shadow:var(--shadow)}
 .sc-art{border-radius:14px;overflow:hidden;aspect-ratio:400/240;background:#f3eee1}
@@ -1462,10 +1480,11 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     <div class="t"><div class="reveal-note" id="typesNote">沙灘、海面、海底、漁港，都有海廢。不管在哪裡被發現，它們都是離開了清運系統、找不到主人的垃圾。</div></div>
 
     <h3 class="h3">海廢圖鑑：小晴袋子裡的六種東西，能回收嗎？</h3>
-    <div class="t"><p>海廢能不能回收，要看三件事：<mark>夠不夠乾淨、材質是不是單一、數量夠不夠多</mark>。先猜它能不能回收，再翻面看答案。</p></div>
-    <div class="cta" id="dexCta" data-ic="hand">每張卡片下面先選你的答案，選完卡片才會翻面揭曉</div>
+    <div class="t"><p>海廢能不能回收，要看三件事：<mark>夠不夠乾淨、材質是不是單一、數量夠不夠多</mark>。小晴袋子裡的這六種，哪些<b>不能</b>回收？</p></div>
+    <div class="cta" id="dexCta" data-ic="hand">點選你覺得「不能回收」的卡片（可以複選），選好按「看答案」</div>
     <div class="cards three" id="dex"></div>
-    <p class="count" aria-live="polite">已翻開 <b id="dexCount">0</b> / 6 張　｜　猜對 <b id="dexScore">0 / 0</b> 題</p>
+    <div class="dex-go"><span id="dexPicked">還沒選</span><button type="button" class="pill" id="dexGo">看答案 →</button></div>
+    <p class="count dex-score" id="dexScore" aria-live="polite"></p>
     <div class="t"><div class="reveal-note" id="dexNote">翻完六張你會發現：能回收的海廢都<strong>夠乾淨、材質單一、數量夠多</strong>。保麗龍和漁網難回收，不是做不到，而是太髒、太輕、太雜，成本太高。</div></div>
     <div class="panel reveal">
       <div class="wtitle">2025 年清回的海廢，裡面有什麼？用「秤的」和用「數的」，結果差很多</div>
@@ -2018,10 +2037,29 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     {i:'oyster',c:'#9a6a78',name:'蚵殼',verdict:'能回收',where:'彰化、雲林、嘉義、台南的養蚵區',ton:'約 10 萬公噸',tl:'台灣每年產生的廢棄蚵殼（水試所估計）',to:'磨成粉後混進回收塑膠抽成紗線，做成保暖的「海毛紗」襪子；但大部分還是被丟在路邊。'}
   ];
   DEX.forEach(function(d){d.ans=d.verdict==='能回收'?0:d.verdict==='看情況'?1:2});
-  makeCards(document.getElementById('dex'),DEX,
-    function(t){return '<div class="frame">'+obj(t.i)+'</div><h3 style="margin-top:14px">'+t.name+'</h3><div class="q">你覺得它能回收嗎？</div>'},
-    function(t){return '<span class="verdict">'+t.verdict+'</span><h3>'+t.name+'</h3><dl><dt>常出現在</dt><dd>'+t.where+'</dd><dt>最後變成什麼</dt><dd>'+t.to+'</dd><dt>'+(t.tl||'2025 年全台清回')+'</dt><dd><div class="big">'+t.ton+'</div></dd></dl>'},'dexCount','dexNote',
-    {guess:true,choices:['能回收','看情況','不能回收'],scoreId:'dexScore'});
+  /* 圖鑑：選出「不能回收」的，一次翻牌揭曉（含反差） */
+  (function(){var el=document.getElementById('dex'),go=document.getElementById('dexGo'),pk=document.getElementById('dexPicked'),sc=document.getElementById('dexScore'),note=document.getElementById('dexNote');
+    var NO={cup:1,foam:1,net:1};
+    var TWIST={cup:'看起來就是塑膠杯，其實幾乎不能回收',bamboo:'看起來像垃圾，其實是回收量第一名',oyster:'看起來是廢棄物，其實能磨粉再利用',foam:'看起來是乾淨的白色塑膠，但又輕又髒，大多燒掉'};
+    var sel={},done=false;
+    el.innerHTML=DEX.map(function(t,i){var no=!!NO[t.i];return '<button type="button" class="flip pick reveal" style="--c:'+t.c+';--d:'+(i%3*.1)+'s" aria-pressed="false" data-k="'+t.i+'"><div class="inner">'+
+      '<div class="face front"><div class="frame">'+obj(t.i)+'</div><h3 style="margin-top:14px">'+t.name+'</h3><div class="pickmark"><span class="pm-box"></span><span class="pm-t">不能回收</span></div></div>'+
+      '<div class="face back"><span class="verdict">'+t.verdict+(t.verdict==='看情況'?'：大多燒掉':'')+'</span><h3>'+t.name+'</h3><div class="judge"></div>'+(TWIST[t.i]?'<div class="twist">反差｜'+TWIST[t.i]+'</div>':'')+
+      '<dl><dt>最後變成什麼</dt><dd>'+t.to+'</dd><dt>'+(t.tl||'2025 年全台清回')+'</dt><dd><div class="big">'+t.ton+'</div></dd></dl></div></div></button>'}).join('');
+    var cards=[].slice.call(el.children);cards.forEach(function(b){io.observe(b)});
+    function upd(){var n=Object.keys(sel).filter(function(k){return sel[k]}).length;pk.textContent=n?'已選 '+n+' 張不能回收':'還沒選';}
+    cards.forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.k;
+      if(done){b.classList.toggle('on');return}
+      sel[k]=!sel[k];b.classList.toggle('sel',sel[k]);b.setAttribute('aria-pressed',sel[k]);upd()})});
+    go.addEventListener('click',function(){if(done)return;done=true;go.disabled=true;go.textContent='已揭曉';el.classList.add('done');document.getElementById('dexCta').classList.add('done');
+      var right=0,fooled=[];
+      cards.forEach(function(b,i){var k=b.dataset.k,ok=!!sel[k]===!!NO[k];if(ok)right++;else fooled.push(DEX[i].name);
+        var j=b.querySelector('.judge');j.className='judge '+(ok?'ok':'no');j.textContent=(sel[k]?'你選了「不能回收」':'你覺得能回收')+(ok?'，答對 ✓':'，猜錯 ✗');
+        setTimeout(function(){b.classList.add('on');b.setAttribute('aria-label',DEX[i].name+'：'+DEX[i].verdict)},i*140)});
+      sc.textContent='答對 '+right+' / 6'+(right===6?'，完全沒被騙！':fooled.length?'。被騙到的：'+fooled.join('、'):'');
+      note.innerHTML='<strong>竹子和蚵殼</strong>看起來最像垃圾，其實材質單一、量又多，反而能回收；<strong>手搖杯</strong>看起來是塑膠，但杯子、封膜、吸管材質混雜，幾乎都送去燒。能不能回收，看的不是「像不像垃圾」，而是<strong>夠不夠乾淨、材質單一、數量夠多</strong>。卡片可以再點一下翻回來。';
+      setTimeout(function(){note.classList.add('show')},cards.length*140+400)});
+  })();
 
   /* waffle */
   // 每種垃圾的小圖示（24x24，單色，用 currentColor 上色）
