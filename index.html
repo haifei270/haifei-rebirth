@@ -2325,10 +2325,10 @@ p{margin:0 0 1.5em}
 
   /* 後端四關 */
   var STAGES=[
-    {n:'撿拾',h:'第一關：撿拾',who:'志工、清潔隊、雇工、漁民。2025 年全台清理 42,729 次、23 萬人次參與。',cost:'雇工清理用了 14 萬人次；大型垃圾還要出動機具 9,357 輛次。',hard:'如果撿的時候沒分類，寶特瓶跟髒垃圾混在一起，後面就只能一起燒。'},
-    {n:'暫放',h:'第二關：暫放',who:'漁港「海廢暫置區」（全國 93 處）或海岸集中點，由地方政府管理。',cost:'場地和管理由地方政府負擔，漁業署另有補助。',hard:'偏遠海岸和離島常一放好幾週，颳風下雨時，堆著的垃圾可能又被吹回海裡。'},
-    {n:'載運',h:'第三關：載運',who:'鄉鎮清潔隊，或政府委託的清運業者。',cost:'環境部 2020–2025 年海岸清潔編列約 4.13 億元。保麗龍又大又輕、離島要用船運，運費最貴。',hard:'外島沒有大型處理廠，所有垃圾都要用船運回台灣。'},
-    {n:'處理',h:'第四關：處理',who:'焚化廠、掩埋場，以及少數願意收海廢的回收再生公司。',cost:'2025 年焚化 9,997 公噸、掩埋 1,632 公噸、回收 3,758 公噸。',hard:'回收廠只想收乾淨、單一材質的東西；混雜又髒的海廢，最後幾乎都進了焚化爐。'}
+    {n:'撿拾',h:'第一關：撿拾',who:'志工、清潔隊、雇工、漁民。',cost:'雇工 14 萬人次、機具 9,357 輛次。',hard:'撿的時候沒分類，後面就只能一起燒。'},
+    {n:'暫放',h:'第二關：暫放',who:'漁港暫置區（全國 93 處）或海岸集中點。',cost:'地方政府負擔，漁業署補助。',hard:'離島常一放好幾週，颳風就被吹回海裡。'},
+    {n:'載運',h:'第三關：載運',who:'清潔隊或委託的清運業者。',cost:'海岸清潔六年編列約 4.13 億元。',hard:'外島沒有處理廠，垃圾都要用船運回台灣。'},
+    {n:'處理',h:'第四關：處理',who:'焚化廠、掩埋場和少數再生公司。',cost:'焚化 9,997、掩埋 1,632、回收 3,758 公噸。',hard:'混雜又髒的海廢，幾乎都進了焚化爐。'}
   ];
   var stEl=document.getElementById('stages'),stBox=document.getElementById('stagebox');
   stEl.innerHTML=STAGES.map(function(s,i){return '<button type="button" class="stage reveal" style="--d:'+(i*.12)+'s" aria-pressed="false"><span class="n" aria-hidden="true">'+(i+1)+'</span><div class="frame">'+paint('0 0 140 140',STG[i])+'</div><b>'+(i+1)+'　'+s.n+'</b></button>'}).join('');
@@ -2363,10 +2363,10 @@ p{margin:0 0 1.5em}
 
   /* 再生公司 */
   var CO=[
-    {tab:'台化・漁網',name:'台灣化學纖維（台化）',p:'net',yes:true,badge:'已做成民生用品：衣服、布料',take:'廢漁網、蚵繩（嘉義新港廠，規劃每月約 600 噸）',how:'用化學方法把尼龍漁網「拆」回最原始的原料（己內醯胺），再抽成新的尼龍絲',make:'由關係企業福懋織成環保布料，做成機能衣、運動服',cost:'收購一噸海廢的價錢，跟賣出再生尼龍粒差不多，幾乎沒賺頭',will:'有意願，曾在金門、小琉球提高收購價、設回收點',c:4,w:4},
-    {tab:'誠佳科紡・蚵殼',name:'誠佳科紡',p:'oyster',yes:true,badge:'已做成民生用品：襪子、衣物',take:'廢棄蚵殼（每年約 100 公噸）',how:'把蚵殼磨成非常細的粉，混進回收寶特瓶做成的塑膠，再抽成紗線',make:'「海毛紗」（SEAWOOL），保暖、抗菌，彰化品牌做成運動襪販售',cost:'蚵殼取得容易，成本相對低；但收得到的蚵殼只有一小部分',will:'很高，自創品牌並授權給其他廠商',c:3,w:5},
-    {tab:'齊輝×光寶・保麗龍',name:'齊輝環保 × 光寶科技',p:'foam',yes:true,badge:'已做成民生用品：鍵盤、滑鼠',take:'海廢保麗龍浮具（金門、澎湖）',how:'在島上用「減容貨櫃」把保麗龍溶掉、體積減少九成，再運回台灣做成塑膠粒',make:'少量混進新塑膠，做成電腦鍵盤、滑鼠外殼',cost:'最高。海廢保麗龍又髒又鹹，一般回收方法處理不了，要用比較貴的溶劑法',will:'中等，需要品牌願意買單',c:5,w:3},
-    {tab:'台南業者・竹木',name:'台南市政府與在地業者',p:'bamboo',yes:false,badge:'不是民生用品：用在能源和農業',take:'廢棄蚵棚竹架、漂流木（台南一年 1,538 公噸）',how:'用大型機具打碎',make:'鍋爐燃料、肥料原料、土壤改良劑',cost:'較低。竹木材質單純、量大又集中',will:'高，政府和業者長期試驗後改成回收',c:2,w:3}
+    {tab:'台化・漁網',name:'台灣化學纖維（台化）',p:'net',yes:true,badge:'已做成民生用品：衣服、布料',take:'廢漁網、蚵繩（規劃每月約 600 噸）',how:'把尼龍漁網化學分解回原料，再抽成新尼龍絲',make:'環保布料、機能衣',cost:'收購價跟再生料售價差不多，幾乎沒賺頭',will:'有，曾提高收購價、設回收點',c:4,w:4},
+    {tab:'誠佳科紡・蚵殼',name:'誠佳科紡',p:'oyster',yes:true,badge:'已做成民生用品：襪子、衣物',take:'廢棄蚵殼（每年約 100 公噸）',how:'蚵殼磨粉，混進回收塑膠抽成紗線',make:'「海毛紗」運動襪',cost:'較低，但收得到的蚵殼只有一小部分',will:'很高，自創品牌',c:3,w:5},
+    {tab:'齊輝×光寶・保麗龍',name:'齊輝環保 × 光寶科技',p:'foam',yes:true,badge:'已做成民生用品：鍵盤、滑鼠',take:'保麗龍浮具（金門、澎湖）',how:'在島上減容九成，運回台灣做成塑膠粒',make:'鍵盤、滑鼠外殼',cost:'最高，又髒又鹹，要用較貴的溶劑法',will:'中等，要有品牌買單',c:5,w:3},
+    {tab:'台南業者・竹木',name:'台南市政府與在地業者',p:'bamboo',yes:false,badge:'不是民生用品：用在能源和農業',take:'蚵棚竹架、漂流木（台南一年 1,538 公噸）',how:'用機具打碎',make:'燃料、肥料、土壤改良劑',cost:'較低，材質單純又集中',will:'高',c:2,w:3}
   ];
   var coTabs=document.getElementById('cotabs'),coBox=document.getElementById('cobox');
   coTabs.innerHTML=CO.map(function(c){return '<button type="button" aria-pressed="false">'+c.tab+'</button>'}).join('');
@@ -2520,7 +2520,7 @@ p{margin:0 0 1.5em}
   var QING={hair:'#2e2a26'};
   function chat(x,y,w,item,label,cls){return '<g class="a-bubble '+cls+'"><g transform="translate('+x+' '+y+')"><rect width="'+w+'" height="54" rx="14" fill="#fbf8ef"/><path d="M10 54l-6 12 18-12z" fill="#fbf8ef"/>'+place(item,4,2,.42)+T(w-30,33,label,15,C.ink)+'</g></g>'}
   var SCN={
-    c1:{t:'第二天一早，小晴翻開袋子，拿起那個沾滿沙的寶特瓶。家裡的回收桶裡，也有一個一模一樣的瓶子。',
+    c1:{t:'隔天，小晴拿起袋子裡沾滿沙的寶特瓶。家裡回收桶裡，也有一個一模一樣的。',
         q:'它跟回收桶裡的瓶子，差在哪裡？',
         e:'原來差別不在瓶子本身，而是它落在哪裡、有沒有人管。袋子裡能回收的，也只有乾淨、單一、量多的那幾種。',
         a:'<rect width="200" height="240" fill="url(#gSky)"/><path d="M0 108q50-8 100 0t100 0V240H0z" fill="url(#gSea)"/><path d="M0 160q60-16 200-4V240H0z" fill="url(#gSand)"/>'+
@@ -2529,26 +2529,26 @@ p{margin:0 0 1.5em}
           '<g transform="translate(316 120)"><path d="M0 0h56l-6 70H6z" fill="#5a7fa6"/><rect x="-4" y="-8" width="64" height="12" rx="4" fill="#4a6b8f"/><g fill="none" stroke="#e9efe6" stroke-width="3" stroke-linecap="round"><path d="M20 44a9 9 0 0 1 5-12"/><path d="M31 30a9 9 0 0 1 7 12"/><path d="M35 50a9 9 0 0 1-12 2"/></g></g>'+
           '<g class="a-in i2">'+place('bottle',318,70,.3,20)+'</g>'+
           '<g class="a-bob">'+person(200,232,C.pink,{hair:QING.hair,up:1})+'</g><g class="a-lift"><g transform="translate(222 120) rotate(-20)">'+place('bottle',0,0,.24)+'</g></g>'},
-    c2:{t:'放學後，她在社團教室把袋子倒出來，一件一件攤在桌上：寶特瓶、手搖杯、保麗龍、漁網、竹子、蚵殼。',
+    c2:{t:'放學後，她把袋子倒在社團桌上：寶特瓶、手搖杯、保麗龍、漁網、竹子、蚵殼。',
         q:'這些東西，哪些還能回收？',
         e:'乾淨、材質單一、數量夠多才回收得了。我的袋子裡，最有機會的大概只有寶特瓶。',
         a:'<rect width="400" height="240" fill="#f3eee1"/><rect x="0" y="176" width="400" height="64" fill="#c9a87a"/><rect x="0" y="176" width="400" height="10" fill="#b5925f"/>'+
           '<g class="a-pop">'+place('trashbag',176,84,.72)+'</g>'+
           '<g class="a-in i1">'+place('bottle',120,40,.36,-20)+'</g><g class="a-in i2">'+place('cup',254,30,.36,14)+'</g><g class="a-in i3">'+place('foam',286,118,.42)+'</g><g class="a-in i4">'+place('net',104,128,.42)+'</g><g class="a-in i5">'+place('bamboo',210,150,.4)+'</g><g class="a-in i5">'+place('oyster',330,60,.34)+'</g>'+
           '<g class="a-think">'+person(54,232,C.pink,QING)+'</g>'},
-    c3:{t:'她把桌上的照片傳到淨灘群組。住在澎湖和台東的社員馬上回傳照片：他們撿到的，跟她完全不一樣。',
+    c3:{t:'她把照片傳到淨灘群組，澎湖和台東的社員回傳的垃圾，跟她完全不一樣。',
         q:'為什麼每個地方撿到的垃圾都不一樣？',
         e:'台南多竹子、澎湖多保麗龍、台東多漂流木。海廢長什麼樣子，跟當地的風、洋流和生活有關。',
         a:'<rect width="400" height="240" fill="#e6efec"/><rect x="0" y="196" width="400" height="44" fill="#cfdcd6"/>'+
           '<g class="a-think">'+person(78,232,C.pink,QING)+'</g><rect x="96" y="120" width="18" height="30" rx="4" fill="#2b2b28"/><g class="a-glow"><rect x="99" y="124" width="12" height="20" rx="2" fill="#9fc3c0"/></g>'+
           chat(160,22,150,'bamboo','台南','')+chat(196,90,150,'foam','澎湖','d2')+chat(232,158,150,'wood','台東','d3')},
-    c4:{t:'週末，她打電話到清潔隊，想問那天載走的袋子後來怎麼了。接電話的隊員笑著說：「要聽完整版嗎？」',
+    c4:{t:'週末，她打電話問清潔隊，那天載走的袋子後來怎麼了。',
         q:'我的那袋垃圾，最後去哪裡了？',
         e:'隊員說，混在一起的海廢大多直接進了焚化爐。我的袋子，很可能也是。',
         a:'<rect width="400" height="240" fill="url(#gSky)"/><rect x="0" y="178" width="400" height="62" fill="#a3a399"/><g class="a-road"><path d="M-60 210h520" stroke="#ece8dc" stroke-width="4" stroke-dasharray="16 14"/></g>'+
           '<g class="a-drive"><g class="a-rumble"><rect x="30" y="106" width="150" height="76" rx="8" fill="#d9b24c"/><path d="M180 126h44l30 30v26h-74z" fill="#c89a36"/><path d="M188 132h30l20 22h-50z" fill="#cfe0de"/>'+T(105,152,'清潔隊',20,'#5b4a1e')+'</g><g class="a-wheel"><circle cx="72" cy="186" r="16" fill="#3b3a33"/><rect x="70" y="174" width="4" height="24" fill="#9b9a8e"/></g><g class="a-wheel"><circle cx="220" cy="186" r="16" fill="#3b3a33"/><rect x="218" y="174" width="4" height="24" fill="#9b9a8e"/></g></g>'+
           '<g class="a-bob">'+person(330,232,C.pink,{hair:QING.hair,up:1})+'</g><rect x="346" y="122" width="14" height="24" rx="3" fill="#2b2b28"/>'},
-    c5:{t:'她不甘心，上網搜尋「海廢 回收」，竟然看到漁網做的衣服、蚵殼做的襪子，還有保麗龍做的鍵盤。',
+    c5:{t:'她上網搜尋，竟然看到漁網做的衣服、蚵殼做的襪子、保麗龍做的鍵盤。',
         q:'真的有人把海廢變回有用的東西嗎？',
         e:'做得到，只是成本很高。要有人願意買，公司才會一直收下去。',
         a:'<rect width="400" height="240" fill="#f1ece0"/><rect x="110" y="150" width="200" height="12" rx="3" fill="#b5925f"/><path d="M130 162v70M290 162v70" stroke="#b5925f" stroke-width="8"/>'+
@@ -2557,14 +2557,14 @@ p{margin:0 0 1.5em}
           '<g class="a-in i1"><path d="M150 20h26l12 12-8 8-4-4v40h-26V36l-4 4-8-8z" fill="#5a7fa6"/></g>'+
           '<g class="a-in i2"><path d="M226 24h18v38l12 14a8 8 0 0 1-6 12h-20a6 6 0 0 1-6-6z" fill="'+C.pink+'"/></g>'+
           '<g class="a-in i3"><rect x="292" y="50" width="70" height="30" rx="5" fill="#4d5560"/><g fill="#a3aab3"><rect x="298" y="56" width="10" height="7" rx="1"/><rect x="311" y="56" width="10" height="7" rx="1"/><rect x="324" y="56" width="10" height="7" rx="1"/><rect x="337" y="56" width="19" height="7" rx="1"/><rect x="304" y="67" width="44" height="7" rx="1"/></g></g>'},
-    c6:{t:'社團老師傳來一份政府的檢討報告。小晴一頁一頁讀下去，發現海邊乾淨了不少，問題卻還沒解決。',
+    c6:{t:'老師傳來一份政府檢討報告：海邊乾淨了不少，問題卻還沒解決。',
         q:'有人在清、也有人在回收，為什麼還不夠？',
         e:'問題不只在沙灘上：從海上的漁網、通報的流程，到海邊的掩埋場，都還有破洞。',
         a:'<rect width="400" height="240" fill="#ece6d8"/><rect x="0" y="200" width="400" height="40" fill="#d6cbb4"/>'+
           '<rect x="160" y="26" width="210" height="140" rx="6" fill="#c9a87a"/><rect x="170" y="36" width="190" height="120" fill="#f6f2e6"/><path d="M190 120q40-50 80-20t70-40" stroke="#9fb7ae" stroke-width="8" fill="none" stroke-linecap="round"/>'+
           '<g class="a-pop"><circle cx="196" cy="62" r="9" fill="'+C.terra+'"/></g><g class="a-pop d2"><circle cx="300" cy="56" r="9" fill="'+C.terra+'"/></g><g class="a-pop d3"><circle cx="250" cy="120" r="9" fill="'+C.terra+'"/></g><g class="a-pop"><circle cx="334" cy="130" r="9" fill="'+C.terra+'"/></g>'+
           '<g class="a-think">'+person(90,232,C.pink,QING)+'</g><g class="a-bubble"><circle cx="128" cy="60" r="22" fill="#fbf8ef"/>'+T(128,68,'？',24,C.ink)+'</g>'},
-    c7:{t:'讀完報告，小晴在筆記本最後一頁寫下「下一次去海邊，我能做的事」，然後把清單貼在書桌前。',
+    c7:{t:'她在筆記本寫下「下次去海邊，我能做的事」，貼在書桌前。',
         q:'我一個人，能讓下一袋少一點嗎？',
         e:'下個月，她要帶著這張清單，再去一次台南的海邊。',
         a:'<rect width="400" height="240" fill="#f3d9b8"/><rect x="0" y="196" width="400" height="44" fill="#c9a87a"/>'+
