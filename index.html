@@ -1097,9 +1097,9 @@ html{scroll-padding-top:96px}
 .hero{padding-top:72px}
 @media (max-width:700px){.topnav{top:0;width:auto;border-radius:0}.tn-in{padding:0 10px 0 14px}.hero{padding-top:56px}}
 /* ===== 配色：焚化／回收／掩埋 三色拉開（橘紅／綠／灰藍） ===== */
-:root{--burn:#D9634A;--burn-soft:#F9E1DA;--re:#2E9A78;--re-soft:#DAF1E8;--bury:#6F7F8C;--bury-soft:#E4E9ED}
-:root[data-theme="dark"]{--burn:#F08C66;--burn-soft:#3C2A2A;--re:#4CC3A8;--re-soft:#173F3D;--bury:#A9B7C4;--bury-soft:#2B3640}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--burn:#F08C66;--burn-soft:#3C2A2A;--re:#4CC3A8;--re-soft:#173F3D;--bury:#A9B7C4;--bury-soft:#2B3640}}
+:root{--burn:#D9634A;--burn-soft:#F9E1DA;--re:#2F7585;--re-soft:#E1F1F3;--bury:#9AA6AC;--bury-soft:#EEF1F2}
+:root[data-theme="dark"]{--burn:#F08C66;--burn-soft:#3C2A2A;--re:#6FBFD3;--re-soft:#1B3D57;--bury:#A9B7C4;--bury-soft:#2B3640}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--burn:#F08C66;--burn-soft:#3C2A2A;--re:#6FBFD3;--re-soft:#1B3D57;--bury:#A9B7C4;--bury-soft:#2B3640}}
 /* ===== 互動指引 ===== */
 .cta{display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;margin:22px auto 0;padding:9px 18px 9px 12px;border-radius:999px;background:var(--brand);color:#fff;font-size:16px;font-weight:700;box-shadow:0 6px 18px rgba(21,40,56,.22);animation:ctaNudge 2.2s ease-in-out infinite;transition:opacity .4s,background .4s}
 .cta svg{width:24px;height:24px;flex:none;color:var(--accent)}
@@ -2112,11 +2112,11 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
   function ic(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'}
   var Wd={
     weight:{head:['種類','佔全台清回總重量'],note:'這張圖用「重量」計算：2025 年全台清回 <b>15,387 公噸</b>海廢，<b>每個小圖示代表 1%，約 154 公噸</b>。百分比＝這種垃圾的重量，佔全部重量的比例。',
-      parts:[['分不出種類的混合垃圾',62,'#a3a091','62.3','mix','約 9,589 公噸'],['竹子、木頭',25,'#b08a55','25.1','bamboo','約 3,862 公噸'],['寶特瓶',4,'#5f8fa6','4.4','bottle','約 678 公噸'],['漁具漁網',4,'#5f8a6a','3.5','net','約 537 公噸'],['玻璃、紙、鐵鋁罐',3,'#b98b9a','3.2','can','約 486 公噸'],['保麗龍',2,'#c0673f','1.5','foam','約 235 公噸']],take:'用秤的：竹木最重、保麗龍最輕。六成以上是沾滿泥沙、分不出種類的混合垃圾，這些幾乎都只能燒掉。'},
+      parts:[['分不出種類的混合垃圾',62,'#B9C3C7','62.3','mix','約 9,589 公噸'],['竹子、木頭',25,'#C9A64A','25.1','bamboo','約 3,862 公噸'],['寶特瓶',4,'#2F7585','4.4','bottle','約 678 公噸'],['漁具漁網',4,'#6FA9B5','3.5','net','約 537 公噸'],['玻璃、紙、鐵鋁罐',3,'#8C9BA3','3.2','can','約 486 公噸'],['保麗龍',2,'#D9634A','1.5','foam','約 235 公噸']],take:'用秤的：竹木最重、保麗龍最輕。六成以上是沾滿泥沙、分不出種類的混合垃圾，這些幾乎都只能燒掉。'},
     count:{head:['種類','佔海岸垃圾件數'],note:'這張圖用「件數」計算：2025 年海岸快篩時，<b>每撿到 100 件海岸垃圾</b>，各種垃圾佔了幾件。<b>每個小圖示代表 1 件（1%）</b>。',
-      parts:[['發泡浮球（保麗龍等）',41,'#c0673f','41','buoy','每 100 件中有 41 件'],['漁網繩索',20,'#5f8a6a','20','net','每 100 件中有 20 件'],['其他',39,'#a3a091','39','mix','每 100 件中有 39 件']],take:'用數的：保麗龍等發泡浮球一躍成為第一名，加上漁網繩索，六成跟漁業有關。'},
+      parts:[['發泡浮球（保麗龍等）',41,'#D9634A','41','buoy','每 100 件中有 41 件'],['漁網繩索',20,'#6FA9B5','20','net','每 100 件中有 20 件'],['其他',39,'#B9C3C7','39','mix','每 100 件中有 39 件']],take:'用數的：保麗龍等發泡浮球一躍成為第一名，加上漁網繩索，六成跟漁業有關。'},
     sea:{head:['種類','佔海底垃圾比例'],note:'這張圖是 2020–2024 年的海底廢棄物調查，<b>每個小圖示代表 1%</b>。百分比＝這種垃圾佔海底垃圾的比例。',
-      parts:[['漁業用具（漁網、繩索、浮具）',63,'#5f8a6a','63.27','net','將近三分之二'],['其他',37,'#a3a091','36.73','mix','約三分之一']],take:'沉在海底的垃圾，將近三分之二是漁具。它們會一直纏住海龜和珊瑚。'}};
+      parts:[['漁業用具（漁網、繩索、浮具）',63,'#6FA9B5','63.27','net','將近三分之二'],['其他',37,'#B9C3C7','36.73','mix','約三分之一']],take:'沉在海底的垃圾，將近三分之二是漁具。它們會一直纏住海龜和珊瑚。'}};
   var waffle=document.getElementById('waffle'),cells=[];for(var wi=0;wi<100;wi++){var wc=document.createElement('i');waffle.appendChild(wc);cells.push(wc)}
   function setW(k){var d=Wd[k],idx=0;document.querySelectorAll('#wSeg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.w===k)});
     waffle.classList.remove('focus');
@@ -2134,7 +2134,7 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
 
   /* 區域資料 */
   var keys=['north','west','south','east','islands'];
-  var colors={north:'#5a7fa6',west:'#8c7aa8',south:'#c58a4a',east:'#4f8f86',islands:'#b5677a'};
+  var colors={north:'#2F7585',west:'#6FA9B5',south:'#C9A64A',east:'#8C9BA3',islands:'#D98A6E'};
   var R={
     north:{name:'北部海岸',short:'北部',area:'新北市、基隆市',ton:4070.9,burn:3513.2,re:505.3,bury:52.5,mix:[['混合垃圾',3330],['竹木',532.5],['漁具漁網',104],['寶特瓶',32.1],['保麗龍',9.1]],
       t1:'<p>北部最大的特色是<strong>海漂垃圾</strong>：新北市一年撈回 2,191 公噸海漂垃圾，全台第一，超過全國的一半。冬天東北季風把海上的垃圾一路推向北海岸。</p><p><strong>跟產業的關係：</strong>基隆是大港口，漁船、商船帶回岸上的垃圾一年就有 908 公噸。北海岸也是熱門觀光地，遊客留下的垃圾不少。</p>',
