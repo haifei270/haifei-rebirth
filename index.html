@@ -1438,6 +1438,7 @@ p{margin:0 0 1.5em}
 :root{--mixc:#5E6569}
 :root[data-theme="dark"]{--mixc:#D5DEE2}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--mixc:#D5DEE2}}
+.do.do-static{cursor:default}.do.do-static:hover{transform:none}
 </style>
 </head>
 <body class="locked">
@@ -1760,12 +1761,12 @@ p{margin:0 0 1.5em}
       <h2 class="h2"><span>最好的回收，</span><br><span>是一開始就不產生</span></h2>
       <div class="t"><p class="lead">回到小晴的那一袋。<mark>它最可能的結局是焚化爐</mark>。要讓下一袋更輕，得從源頭開始。下次去海邊，你可以這樣做：</p></div>
       <div class="dos">
-        <button type="button" class="do" aria-pressed="false"><span class="do-ico" data-doico="sort"></span><b>撿的時候就分類</b><span class="do-t">寶特瓶、鐵鋁罐另外裝一袋，它們才有機會真的被回收，而不是跟髒垃圾一起燒掉。</span><span class="do-ok">我做得到 ✓</span></button>
-        <button type="button" class="do" aria-pressed="false"><span class="do-ico" data-doico="note"></span><b>記錄你撿到什麼</b><span class="do-t">用淨灘紀錄表記下種類和數量，這些資料能幫助政府找出垃圾從哪裡來。</span><span class="do-ok">我做得到 ✓</span></button>
-        <button type="button" class="do" aria-pressed="false"><span class="do-ico" data-doico="phone"></span><b>看到大量垃圾就通報</b><span class="do-t">大型漂流木、整堆漁網不要自己硬搬，透過海岸清理通報平台或 1999 通報。</span><span class="do-ok">我做得到 ✓</span></button>
-        <button type="button" class="do" aria-pressed="false"><span class="do-ico" data-doico="family"></span><b>帶家人一起</b><span class="do-t">把淨灘變成家庭活動，順便聊聊：這些垃圾是誰丟的？我們家每週用掉多少塑膠？</span><span class="do-ok">我做得到 ✓</span></button>
+        <div class="do do-static"><span class="do-ico" data-doico="sort"></span><b>撿的時候就分類</b><span class="do-t">寶特瓶、鐵鋁罐另外裝一袋，它們才有機會真的被回收，而不是跟髒垃圾一起燒掉。</span></div>
+        <div class="do do-static"><span class="do-ico" data-doico="note"></span><b>記錄你撿到什麼</b><span class="do-t">用淨灘紀錄表記下種類和數量，這些資料能幫助政府找出垃圾從哪裡來。</span></div>
+        <div class="do do-static"><span class="do-ico" data-doico="phone"></span><b>看到大量垃圾就通報</b><span class="do-t">大型漂流木、整堆漁網不要自己硬搬，透過海岸清理通報平台或 1999 通報。</span></div>
+        <div class="do do-static"><span class="do-ico" data-doico="family"></span><b>帶家人一起</b><span class="do-t">把淨灘變成家庭活動，順便聊聊：這些垃圾是誰丟的？我們家每週用掉多少塑膠？</span></div>
       </div>
-      <p class="do-count" id="doCount" aria-live="polite">點選你願意做到的事。</p>
+
       <h3 class="h3 act-h3">算一算：你一年可以少用多少塑膠？</h3>
       <div class="calc">
         <div class="calc-grid">
@@ -2430,11 +2431,6 @@ p{margin:0 0 1.5em}
   };
   document.querySelectorAll('[data-doico]').forEach(function(d){d.innerHTML=paint('0 0 120 120',DOICO[d.dataset.doico])});
   document.querySelectorAll('[data-calcico]').forEach(function(d){d.innerHTML=obj(d.dataset.calcico)});
-  /* 07 我做得到 */
-  var dos=[].slice.call(document.querySelectorAll('.dos .do')),doCount=document.getElementById('doCount');
-  dos.forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
-    var n=dos.filter(function(x){return x.getAttribute('aria-pressed')==='true'}).length;
-    doCount.textContent=n===0?'點選你願意做到的事。':n<4?'你選了 '+n+' 件事。每做到一件，就少一些可能變成海廢的垃圾。':'四件都選了！你已經從「撿垃圾」，走到「不製造垃圾」。'})});
   /* 好消息數字 */
   new IntersectionObserver(function(es,o){es.forEach(function(e){if(!e.isIntersecting)return;e.target.querySelectorAll('[data-count2]').forEach(function(b,i){setTimeout(function(){countUp(b,1200)},i*180)});o.unobserve(e.target)})},{threshold:.5}).observe(document.querySelector('.goodnews'));
 
