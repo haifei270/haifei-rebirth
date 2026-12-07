@@ -2094,30 +2094,30 @@ p{margin:0 0 1.5em}
         setTimeout(function(){flipTo(true)},500)})});
       cell.appendChild(g);el.appendChild(cell);io.observe(cell)})}
   var TYPES=[
-    {k:'coast',c:'#b07a45',tag:'岸際',name:'海岸廢棄物',q:'沖上沙灘的垃圾，淨灘撿的就是它',what:'被海浪沖上沙灘、礫石灘的垃圾，以及遊客直接留在海邊的垃圾。',who:'環境部，由各縣市清潔隊執行，加上企業、學校的淨灘志工。',look:'寶特瓶、手搖杯、塑膠袋、漂流木，和大量分不出種類的碎塑膠。',num:'4,882 公噸',cap:'2025 年全台淨灘清回的量'},
-    {k:'float',c:'#4f7d92',tag:'海面',name:'海漂廢棄物',q:'還漂在海上，沒人看得到它',what:'還漂在海面上的保麗龍、寶特瓶、浮球，會跟著洋流越漂越遠。',who:'海洋委員會海洋保育署（海保署），加上 6,665 艘漁船組成的「環保艦隊」順手撈回。',look:'浮在水面的保麗龍、浮球、寶特瓶，常聚成一條垃圾帶。',num:'4,174 公噸',cap:'2025 年全台撈回的海漂垃圾'},
-    {k:'seabed',c:'#3f6f5a',tag:'海底',name:'海底廢棄物',q:'沉在海底，纏住海龜和珊瑚',what:'沉在海床、纏在礁石上的垃圾，最多的是遺失的漁網，被叫做「幽靈漁網」。',who:'海保署，加上 6,089 名「潛海戰將」潛水員下海打撈。',look:'纏在礁石上的漁網、繩索，還有沉下去的輪胎和金屬。',num:'63.27%',cap:'海底垃圾中漁具的比例（2020–2024）'},
-    {k:'port',c:'#9a6a78',tag:'漁港',name:'漁港廢棄物',q:'漁船帶回港的垃圾，要放哪裡？',what:'漁船出海時產生、帶回港口的垃圾和廢漁具，先集中在漁港的「海廢暫置區」。',who:'農業部漁業署和地方政府，全國已設 93 處海廢暫置區。',look:'破漁網、斷繩子、保麗龍浮具，和漁船上產生的生活垃圾。',num:'8.25%',cap:'2025 年漁港廢棄物中被回收的比例'}
+    {k:'coast',c:'#b07a45',tag:'岸際',name:'海岸廢棄物',q:'沖上沙灘的垃圾，淨灘撿的就是它',what:'被浪沖上岸、或遊客留在海邊的垃圾。',who:'環境部，由各縣市清潔隊執行，加上企業、學校的淨灘志工。',look:'寶特瓶、手搖杯、塑膠袋、漂流木，和大量分不出種類的碎塑膠。',num:'4,882 公噸',cap:'2025 年全台淨灘清回的量'},
+    {k:'float',c:'#4f7d92',tag:'海面',name:'海漂廢棄物',q:'還漂在海上，沒人看得到它',what:'漂在海面上，跟著洋流越漂越遠。',who:'海洋委員會海洋保育署（海保署），加上 6,665 艘漁船組成的「環保艦隊」順手撈回。',look:'浮在水面的保麗龍、浮球、寶特瓶，常聚成一條垃圾帶。',num:'4,174 公噸',cap:'2025 年全台撈回的海漂垃圾'},
+    {k:'seabed',c:'#3f6f5a',tag:'海底',name:'海底廢棄物',q:'沉在海底，纏住海龜和珊瑚',what:'沉在海底，最多的是遺失的「幽靈漁網」。',who:'海保署，加上 6,089 名「潛海戰將」潛水員下海打撈。',look:'纏在礁石上的漁網、繩索，還有沉下去的輪胎和金屬。',num:'63.27%',cap:'海底垃圾中漁具的比例（2020–2024）'},
+    {k:'port',c:'#9a6a78',tag:'漁港',name:'漁港廢棄物',q:'漁船帶回港的垃圾，要放哪裡？',what:'漁船帶回港的垃圾和廢漁具。',who:'農業部漁業署和地方政府，全國已設 93 處海廢暫置區。',look:'破漁網、斷繩子、保麗龍浮具，和漁船上產生的生活垃圾。',num:'8.25%',cap:'2025 年漁港廢棄物中被回收的比例'}
   ];
   makeCards(document.getElementById('types'),TYPES,
     function(t){return '<div class="frame">'+paint('0 0 160 160',CARDSCN[t.k])+'</div><span class="tg">'+t.tag+'</span><h3>'+t.name+'</h3><div class="q">'+t.q+'</div>'},
-    function(t){return '<h3>'+t.name+'</h3><dl><dt>是什麼</dt><dd>'+t.what+'</dd><dt>常見的樣子</dt><dd>'+t.look+'</dd><dt>關鍵數字</dt><dd><div class="big">'+t.num+'</div>'+t.cap+'</dd></dl>'},'typeCount','typesNote');
+    function(t){return '<h3>'+t.name+'</h3><dl><dt>是什麼</dt><dd>'+t.what+'</dd><dt>關鍵數字</dt><dd><div class="big">'+t.num+'</div>'+t.cap+'</dd></dl>'},'typeCount','typesNote');
   /* 04「誰來清」：四種海廢由不同單位負責 */
   document.getElementById('whoGrid').innerHTML=TYPES.map(function(t){return '<div class="whocard reveal" style="--c:'+t.c+'"><div class="whoill">'+paint('0 0 160 160',CARDSCN[t.k],'',' preserveAspectRatio="xMidYMid slice"')+'</div><div class="whobody"><span class="tg">'+t.tag+'</span><h4>'+t.name+'</h4><p>'+t.who+'</p></div></div>'}).join('');
   document.querySelectorAll('#whoGrid .whocard').forEach(function(x,i){x.style.setProperty('--d',(i*.1)+'s');io.observe(x)});
   var DEX=[
-    {i:'bottle',c:'#4f7d92',name:'寶特瓶',verdict:'能回收',where:'各地都有，雲林最多（252 公噸）',ton:'678 公噸',to:'乾淨的進資源回收，做成再生聚酯粒，再織成衣服；碎掉、太髒的就燒掉。'},
-    {i:'cup',c:'#b0654a',name:'手搖飲杯',verdict:'幾乎不能',where:'觀光海灘、河口最常見',ton:'約 40 億個',tl:'台灣一年用掉的一次性飲料杯（2021 年調查）',to:'杯子、封膜、吸管是不同材質，又沾滿飲料和沙，幾乎都送焚化。'},
-    {i:'foam',c:'#7d7393',name:'保麗龍浮具',verdict:'看情況',where:'外島最多，佔全台保麗龍的 56%',ton:'235 公噸',to:'在金門、澎湖先「減容」壓成磚，再運回台灣做成鍵盤、滑鼠；沒處理到的大多燒掉。'},
-    {i:'net',c:'#3f6f5a',name:'廢漁網',verdict:'看情況',where:'外島與漁港最多，佔全台 54%',ton:'537 公噸',to:'單一尼龍的漁網可以拆回原料，做成衣服；混著繩子、鉛塊和泥沙的就很難。'},
-    {i:'bamboo',c:'#a07a3f',name:'竹子與漂流木',verdict:'能回收',where:'台南蚵棚竹架、台東颱風漂流木',ton:'3,862 公噸',to:'打碎後當燃料、肥料或改良土壤。2025 年清回的海廢裡，重量第一名就是它。'},
-    {i:'oyster',c:'#9a6a78',name:'蚵殼',verdict:'能回收',where:'彰化、雲林、嘉義、台南的養蚵區',ton:'約 10 萬公噸',tl:'台灣每年產生的廢棄蚵殼（水試所估計）',to:'磨成粉後混進回收塑膠抽成紗線，做成保暖的「海毛紗」襪子；但大部分還是被丟在路邊。'}
+    {i:'bottle',c:'#4f7d92',name:'寶特瓶',verdict:'能回收',where:'各地都有，雲林最多（252 公噸）',ton:'678 公噸',to:'乾淨的做成再生纖維；太髒就燒掉。'},
+    {i:'cup',c:'#b0654a',name:'手搖飲杯',verdict:'幾乎不能',where:'觀光海灘、河口最常見',ton:'約 40 億個',tl:'台灣一年用掉的一次性飲料杯（2021 年調查）',to:'杯、膜、吸管材質混雜，幾乎都燒掉。'},
+    {i:'foam',c:'#7d7393',name:'保麗龍浮具',verdict:'看情況',where:'外島最多，佔全台保麗龍的 56%',ton:'235 公噸',to:'減容後可做成鍵盤；大多仍燒掉。'},
+    {i:'net',c:'#3f6f5a',name:'廢漁網',verdict:'看情況',where:'外島與漁港最多，佔全台 54%',ton:'537 公噸',to:'單一尼龍可再生；混雜的很難。'},
+    {i:'bamboo',c:'#a07a3f',name:'竹子與漂流木',verdict:'能回收',where:'台南蚵棚竹架、台東颱風漂流木',ton:'3,862 公噸',to:'打碎當燃料、肥料，回收量第一名。'},
+    {i:'oyster',c:'#9a6a78',name:'蚵殼',verdict:'能回收',where:'彰化、雲林、嘉義、台南的養蚵區',ton:'約 10 萬公噸',tl:'台灣每年產生的廢棄蚵殼（水試所估計）',to:'磨粉做成「海毛紗」，但多數被丟棄。'}
   ];
   DEX.forEach(function(d){d.ans=d.verdict==='能回收'?0:d.verdict==='看情況'?1:2});
   /* 圖鑑：選出「不能回收」的，一次翻牌揭曉（含反差） */
   (function(){var el=document.getElementById('dex'),go=document.getElementById('dexGo'),pk=document.getElementById('dexPicked'),sc=document.getElementById('dexScore'),note=document.getElementById('dexNote');
     var NO={cup:1,foam:1,net:1};
-    var TWIST={cup:'看起來就是塑膠杯，其實幾乎不能回收',bamboo:'看起來像垃圾，其實是回收量第一名',oyster:'看起來是廢棄物，其實能磨粉再利用',foam:'看起來是乾淨的白色塑膠，但又輕又髒，大多燒掉'};
+    var TWIST={cup:'看似塑膠杯，其實幾乎不能回收',bamboo:'看似垃圾，其實回收量第一',oyster:'看似廢棄物，其實能再利用',foam:'看似乾淨塑膠，其實大多燒掉'};
     var sel={},done=false;
     el.innerHTML=DEX.map(function(t,i){var no=!!NO[t.i];return '<button type="button" class="flip pick reveal" style="--c:'+t.c+';--d:'+(i%3*.1)+'s" aria-pressed="false" data-k="'+t.i+'"><div class="inner">'+
       '<div class="face front"><div class="frame">'+obj(t.i)+'</div><h3 style="margin-top:14px">'+t.name+'</h3><div class="pickmark"><span class="pm-box"></span><span class="pm-t">不能回收</span></div></div>'+
