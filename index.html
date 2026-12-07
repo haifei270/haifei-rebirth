@@ -63,7 +63,7 @@ html{background:var(--paper)}
   -webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%);animation:sway 14s ease-in-out infinite alternate}
 @keyframes sway{to{transform:translateX(-60px) skewX(-3deg)}}
 #bubbles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .4s}
-#bubbles i{position:absolute;bottom:-30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);animation:rise linear infinite}
+#bubbles i{position:absolute;bottom:-30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);animation:rise linear infinite}
 @keyframes rise{0%{transform:translate(0,0)}50%{transform:translate(14px,-55vh)}100%{transform:translate(-6px,-115vh)}}
 #depth{position:fixed;right:18px;bottom:16px;z-index:40;display:flex;align-items:center;gap:8px;background:var(--card);color:var(--cink);border-radius:999px;padding:6px 14px 6px 10px;font-size:14px;letter-spacing:.08em;box-shadow:0 4px 14px rgba(0,0,0,.15)}
 #depth b{font-family:var(--hand);font-size:17px;font-variant-numeric:tabular-nums;min-width:4.2em;text-align:right}
@@ -1941,17 +1941,17 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
     w.innerHTML='<span class="ns-lab"></span>';
     box.appendChild(w)})(si)}
   /* ---- 下潛：依捲動深度改變海水顏色 ---- */
-  var sunEl=document.getElementById('sun'),sparks=[];for(var sp=0;sp<14;sp++){var spk=document.createElement('i');spk.className='sparkle';spk.setAttribute('aria-hidden','true');spk.style.cssText='left:'+(45+Math.random()*52)+'%;top:'+(2+Math.random()*38)+'%;animation-delay:'+(-Math.random()*3.2)+'s;animation-duration:'+(2.4+Math.random()*2)+'s';document.body.appendChild(spk);sparks.push(spk)}
+  var sunEl=document.getElementById('sun'),sparks=[];for(var sp=0;sp<5;sp++){var spk=document.createElement('i');spk.className='sparkle';spk.setAttribute('aria-hidden','true');spk.style.cssText='left:'+(45+Math.random()*52)+'%;top:'+(2+Math.random()*38)+'%;animation-delay:'+(-Math.random()*3.2)+'s;animation-duration:'+(2.4+Math.random()*2)+'s';document.body.appendChild(spk);sparks.push(spk)}
   var oceanEl=document.getElementById('ocean'),raysEl=document.getElementById('rays'),bubEl=document.getElementById('bubbles'),meterEl=document.getElementById('meter'),zoneEl=document.getElementById('zone'),gaugeEl=document.querySelector('#depth .gauge i');
-  var STOPS_L=[[0,[247,251,252]],[.14,[226,243,246]],[.32,[184,226,232]],[.5,[112,178,192]],[.7,[47,117,133]],[1,[26,56,66]]];
-  var STOPS_D=[[0,[21,40,56]],[.5,[16,33,49]],[1,[8,19,31]]];
-  for(var bi2=0;bi2<18;bi2++){var bb=document.createElement('i'),sz=4+Math.random()*12;bb.style.cssText='left:'+(Math.random()*100)+'%;width:'+sz+'px;height:'+sz+'px;animation-duration:'+(10+Math.random()*14)+'s;animation-delay:'+(-Math.random()*20)+'s';bubEl.appendChild(bb)}
+  var STOPS_L=[[0,[247,251,252]],[.3,[234,245,247]],[.6,[214,236,240]],[1,[190,224,230]]];
+  var STOPS_D=[[0,[21,40,56]],[1,[15,31,45]]];
+  for(var bi2=0;bi2<8;bi2++){var bb=document.createElement('i'),sz=4+Math.random()*12;bb.style.cssText='left:'+(Math.random()*100)+'%;width:'+sz+'px;height:'+sz+'px;animation-duration:'+(10+Math.random()*14)+'s;animation-delay:'+(-Math.random()*20)+'s';bubEl.appendChild(bb)}
   function lerpStops(st,p){for(var i=1;i<st.length;i++){if(p<=st[i][0]){var a=st[i-1],b=st[i],t=(p-a[0])/(b[0]-a[0]);return a[1].map(function(v,k){return Math.round(v+(b[1][k]-v)*t)})}}return st[st.length-1][1]}
   function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
   function dive(p){var c=lerpStops(isDark()?STOPS_D:STOPS_L,p);oceanEl.style.background='rgb('+c.join(',')+')';
     var lin=c.map(function(v){v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)}),Y=.2126*lin[0]+.7152*lin[1]+.0722*lin[2];
     var deep=Y<.2||isDark();document.body.classList.toggle('deep',deep);document.body.classList.toggle('mid',!deep&&Y<.55);
-    raysEl.style.opacity=Math.max(0,1-p*2.4).toFixed(2);sunEl.style.opacity=Math.max(0,1-p*3.2).toFixed(2);sparks.forEach(function(s){s.style.opacity=''+Math.max(0,1-p*4)});bubEl.style.opacity=Math.min(.9,Math.max(0,(p-.08)*2)).toFixed(2);
+    raysEl.style.opacity=(Math.max(0,1-p*3.2)*.5).toFixed(2);sunEl.style.opacity=Math.max(0,1-p*3.2).toFixed(2);sparks.forEach(function(s){s.style.opacity=''+Math.max(0,1-p*4)});bubEl.style.opacity=Math.min(.9,Math.max(0,(p-.08)*2)).toFixed(2);
     var m=Math.round(p*200);meterEl.textContent=m===0?'0 m':'−'+m+' m';zoneEl.textContent=p<.06?'海面':p<.35?'淺海':p<.7?'中層':'深海';gaugeEl.style.height=(p*100)+'%'}
   function onScroll(){var h=document.documentElement,pp=Math.min(1,Math.max(0,h.scrollTop/(h.scrollHeight-h.clientHeight)));
     bar.style.width=(pp*100)+'%';turtleEl.style.left=(pp*100)+'%';dive(document.body.classList.contains('locked')?pp*.12:pp);
