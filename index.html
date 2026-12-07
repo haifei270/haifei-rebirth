@@ -1410,6 +1410,30 @@ body.deep :is(.gcard,.guess,.wall,.flip .front,.co,.panel,.tip,.stagebox,dialog,
 .ns-xq.write .wc{animation:writeIn .26s ease-out forwards;animation-delay:calc(var(--i) * 38ms)}
 @keyframes writeIn{to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
 @media (prefers-reduced-motion:reduce){.ns-xq .wc{opacity:1;clip-path:none;transform:none}.ns-xq.write .wc{animation:none}}
+/* ===== 留白：每站之間、區塊之間拉開，內文段落更鬆 ===== */
+section{padding:clamp(96px,12vw,150px) 0}
+section + section{border-top:0}
+.kicker{margin-bottom:22px}
+.h2{margin-bottom:44px}
+.h3{margin:clamp(72px,9vw,110px) 0 22px}
+.lead{margin:12px 0 2em;line-height:2.15}
+p{margin:0 0 1.5em}
+.t p{line-height:2.05}
+.panel{padding:clamp(28px,3.5vw,44px);margin:clamp(40px,5vw,64px) 0}
+.duo{gap:clamp(40px,5vw,72px);margin:clamp(56px,7vw,88px) 0}
+.tip{margin:clamp(56px,6vw,80px) 0 0;padding:30px 34px}
+.defbox{margin:clamp(44px,5vw,64px) 0}
+.cards,.stages,.whogrid,.walls,.gaps4,.cogrid,.tcards,.dexgrid{gap:clamp(20px,2.4vw,32px);margin-top:clamp(28px,3.5vw,44px)}
+.mapgrid{gap:clamp(40px,5vw,72px);margin-top:clamp(28px,4vw,48px)}
+.stagebox{margin-top:28px;padding:30px 34px}
+.wtake{margin-top:28px}
+.scene{margin:clamp(28px,3vw,40px) auto clamp(52px,6vw,76px)}
+.goodnews{margin:clamp(48px,6vw,72px) 0;padding:clamp(28px,3.5vw,44px)}
+.count{margin-top:22px}
+.dex-go{margin-top:36px}
+.reveal-note{margin-top:28px;padding-top:22px}
+.nextstop{margin-top:clamp(72px,8vw,110px)}
+@media (max-width:600px){section{padding:76px 0}.h3{margin-top:60px}.panel,.tip,.stagebox{padding:22px 18px}}
 </style>
 </head>
 <body class="locked">
