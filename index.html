@@ -1526,6 +1526,9 @@ p{margin:0 0 1.5em}
 .gbody p{margin-top:16px}
 @media (max-width:600px){.gbody{padding:20px 18px}.ghead .gtag,.ghead h3{font-size:21px}}
 .gn-nums b .dat{display:inline;font-size:1em;line-height:inherit;margin:0;color:inherit}
+/* 05：導言滿 992 再換行、好消息說明不換行 */
+#c6 .t:has(> .lead){max-width:none}#c6 .lead{text-wrap:wrap}
+@media (min-width:1040px){.gn-nums{grid-template-columns:repeat(3,auto);justify-content:space-between}.gn-nums span:not(.dat){white-space:nowrap;letter-spacing:.02em}}
 </style>
 </head>
 <body class="locked">
