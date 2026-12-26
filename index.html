@@ -1461,6 +1461,59 @@ p{margin:0 0 1.5em}
 :root[data-theme="dark"] .fchart,:root[data-theme="dark"] .fc-legend{--mixbg:repeating-linear-gradient(135deg,#55656E 0 6px,#6B7B84 6px 12px)}
 :root[data-theme="dark"] .fc-bar i.mix{color:#E8F1F7}
 @media (max-width:520px){.fc-row{grid-template-columns:1fr;gap:6px}}
+
+/* 04 再生：標題與導言一行、檔案夾分頁、聯盟純文字、小科普滿 992 */
+@media (min-width:900px){#c5 .h2{white-space:nowrap;font-size:min(48px,4.6vw)}#c5 .t:has(> .lead){max-width:none}}
+#cotabs{display:flex;flex-wrap:nowrap;gap:0;margin-top:44px;position:relative;isolation:isolate;padding-right:26px}
+#cotabs button{position:relative;border:0;background:none;box-shadow:none;border-radius:0;color:#23434d;padding:12px 30px 12px 26px;transform:none;font-weight:500;white-space:nowrap}
+#cotabs button::before,#cotabs button::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;background:var(--tabc);transition:background-color .25s}
+#cotabs button::before{left:0;right:30%;border-radius:12px 0 0 0}
+#cotabs button::after{left:30%;right:-8px;border-radius:0 12px 0 0;transform:skewX(24deg);transform-origin:0 0}
+#cotabs button:nth-child(1){--tabc:#D3E6EA;z-index:4}
+#cotabs button:nth-child(2){--tabc:#BFDAE0;z-index:3}
+#cotabs button:nth-child(3){--tabc:#ABCDD5;z-index:2}
+#cotabs button:nth-child(4){--tabc:#98C0CA;z-index:1}
+#cotabs button+button{padding-left:46px}
+#cotabs button[aria-pressed=true]{--tabc:var(--card);color:var(--cgreen);font-weight:700;z-index:5}
+#cotabs button:hover:not([aria-pressed=true]){--tabc:#EAF4F6;background:none;color:#23434d}
+#cotabs button:focus-visible{outline:none}
+#cotabs button:focus-visible .tb{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
+#cotabs .tb i{font-style:normal}#cotabs .tb br{display:none}
+#cobox .co{margin-top:0;border-top-left-radius:0;animation:none}
+#cobox .co>*{animation:coIn .35s ease-out}
+@keyframes coIn{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:760px){
+  #cotabs{padding-right:14px}
+  #cotabs button,#cotabs button+button{flex:1 1 0;min-width:0;padding:8px 2px 8px 10px;font-size:13px;line-height:1.5;letter-spacing:0}
+  #cotabs button::after{right:-3px;transform:skewX(12deg)}
+  #cotabs .tb i{display:none}#cotabs .tb br{display:inline}
+}
+.allibox>p{max-width:none}
+.allibox .alli{gap:16px;margin:26px 0 30px}
+.allibox .alli li{padding:0 0 0 6.2em;background:none;box-shadow:none;border-radius:0;color:var(--ink);font-size:inherit;line-height:1.95}
+.allibox .alli li b{position:absolute;left:0;top:0;font-size:inherit;color:var(--green)}
+.allibox .alli .dat,body.deep .allibox .alli .dat{color:inherit;font-weight:700}
+@media (max-width:600px){.allibox .alli li{padding-left:0}.allibox .alli li b{position:static}}
+.tipwide{max-width:none}
+.tipwide .tip{grid-template-columns:112px 1fr;gap:28px}
+.tipwide .tip .ico{width:112px;height:112px;padding:12px}
+@media (min-width:1060px){#c5 .tipwide .tip p{font-size:17px;letter-spacing:0}}
+@media (max-width:560px){.tipwide .tip{grid-template-columns:1fr;gap:14px}.tipwide .tip .ico{width:88px;height:88px;padding:10px}}
+:root[data-theme="dark"] #cotabs button:not([aria-pressed=true]){color:#C3D6E2}
+:root[data-theme="dark"] #cotabs button:nth-child(1):not([aria-pressed=true]){--tabc:#1C384C}
+:root[data-theme="dark"] #cotabs button:nth-child(2):not([aria-pressed=true]){--tabc:#193244}
+:root[data-theme="dark"] #cotabs button:nth-child(3):not([aria-pressed=true]){--tabc:#162C3D}
+:root[data-theme="dark"] #cotabs button:nth-child(4):not([aria-pressed=true]){--tabc:#132737}
+:root[data-theme="dark"] #cotabs button:hover:not([aria-pressed=true]){--tabc:#2A5069;color:#fff}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]) #cotabs button:not([aria-pressed=true]){color:#C3D6E2}
+:root:not([data-theme="light"]) #cotabs button:nth-child(1):not([aria-pressed=true]){--tabc:#1C384C}
+:root:not([data-theme="light"]) #cotabs button:nth-child(2):not([aria-pressed=true]){--tabc:#193244}
+:root:not([data-theme="light"]) #cotabs button:nth-child(3):not([aria-pressed=true]){--tabc:#162C3D}
+:root:not([data-theme="light"]) #cotabs button:nth-child(4):not([aria-pressed=true]){--tabc:#132737}
+:root:not([data-theme="light"]) #cotabs button:hover:not([aria-pressed=true]){--tabc:#2A5069;color:#fff}
+}
+@media (min-width:761px){#cobox .co dl{grid-template-columns:max-content 1fr;column-gap:20px}}
 </style>
 </head>
 <body class="locked">
@@ -1604,7 +1657,7 @@ p{margin:0 0 1.5em}
       </div>
       <p class="wnote" id="wnote"></p>
     </div>
-    <div class="t"><div class="tip reveal" data-tip="bottleDirty"><div><div class="lab">小科普</div><h4>塑膠在海裡會「消失」嗎？</h4><p>不會。塑膠被太陽曬、被海浪打，只會越碎越小，碎到小於 5 毫米就叫「塑膠微粒」。魚和貝類會把它吃下肚，最後可能回到我們的餐桌。所以海廢越早撿起來越好。</p></div></div></div>
+    <div class="t tipwide"><div class="tip reveal" data-tip="bottleDirty"><div><div class="lab">小科普</div><h4>塑膠在海裡會「消失」嗎？</h4><p>不會。塑膠被太陽曬、被海浪打，只會越碎越小，碎到小於 5 毫米就叫「塑膠微粒」。魚和貝類會把它吃下肚，最後可能回到我們的餐桌。所以海廢越早撿起來越好。</p></div></div></div>
   </div>
 </section>
 
@@ -1630,7 +1683,7 @@ p{margin:0 0 1.5em}
       </div>
     </div>
     <div class="t"><p class="wtake" style="margin-top:28px">西部清回最多；東部近八成被掩埋；外島反而回收比例最高。同樣是海廢，命運差很多。</p></div>
-    <div class="t"><div class="tip reveal" data-tip="wood"><div><div class="lab">小科普</div><h4>季風怎麼把垃圾「送」上岸？</h4><p>台灣冬天吹東北季風、夏天吹西南季風，加上颱風，海上的垃圾會被風浪推向迎風的海岸。所以北部冬天特別多海漂垃圾；颱風過後，東部海灘常堆滿從山上沖下來的漂流木。</p></div></div></div>
+    <div class="t tipwide"><div class="tip reveal" data-tip="wood"><div><div class="lab">小科普</div><h4>季風怎麼把垃圾「送」上岸？</h4><p>台灣冬天吹東北季風、夏天吹西南季風，加上颱風，海上的垃圾會被風浪推向迎風的海岸。所以北部冬天特別多海漂垃圾；颱風過後，東部海灘常堆滿從山上沖下來的漂流木。</p></div></div></div>
   </div>
 </section>
 
@@ -1676,7 +1729,7 @@ p{margin:0 0 1.5em}
         <p class="note" style="margin:10px 0 0">2025 年焚化 9,997、掩埋 1,632、回收 3,758 公噸；回收量跟竹木清回量（3,862 公噸）差不多，寶特瓶、漁網、保麗龍加起來不到 1,500 公噸。漁港由漁業署統計，已包含在 2025 全台總量內。</p>
       </div>
     </div>
-    <div class="t"><div class="tip reveal" data-tip="trashbag"><div><div class="lab">小科普</div><h4>燒掉就沒事了嗎？</h4><p>焚化可以把垃圾體積縮小很多，但燒完還會剩下「底渣」和「飛灰」，還是要再處理或掩埋；燒塑膠也會排放二氧化碳。掩埋場如果蓋在海邊、垃圾又沒蓋好，颳風下雨時可能再被沖回海裡。</p></div></div></div>
+    <div class="t tipwide"><div class="tip reveal" data-tip="trashbag"><div><div class="lab">小科普</div><h4>燒掉就沒事了嗎？</h4><p>焚化可以把垃圾體積縮小很多，但燒完還會剩下「底渣」和「飛灰」，還是要再處理或掩埋；燒塑膠也會排放二氧化碳。掩埋場如果蓋在海邊、垃圾又沒蓋好，颳風下雨時可能再被沖回海裡。</p></div></div></div>
   </div>
 </section>
 
@@ -1684,17 +1737,15 @@ p{margin:0 0 1.5em}
 <section id="c5" class="after">
   <div class="c">
     <div class="kicker"><span class="no">04</span>第四站｜誰把它變回資源？</div>
-    <h2 class="h2"><span>那 24% 被回收的海廢</span><br><span>變成了什麼？</span></h2>
+    <h2 class="h2"><span>那 24% 被回收的海廢變成了什麼？</span></h2>
     <div class="t">
-      <p class="lead">漁網變衣服、蚵殼變襪子、保麗龍變鍵盤，<mark>技術不是問題，成本才是</mark>。點下面的公司看看。</p>
+      <p class="lead">漁網變衣服、蚵殼變襪子、保麗龍變鍵盤，<mark>技術不是問題，成本才是</mark>。</p>
     </div>
     <div class="seg cotabs" id="cotabs" role="group" aria-label="選擇公司"></div>
     <div id="cobox" aria-live="polite"></div>
     <p class="note" style="margin-top:12px">成本壓力和投入意願，是本報導依公開報導所做的相對評估，不是官方指標。</p>
-    <div class="duo">
-      <figure class="ph reveal" data-photo="pellets"></figure>
-      <div>
-        <h3 class="h3" style="margin-top:0">海廢再生聯盟：把回收、製造、品牌串成一條線</h3>
+    <div class="allibox">
+        <h3 class="h3">海廢再生聯盟：把回收、製造、品牌串成一條線</h3>
         <p>海廢要變成商品，得有人收、有人洗、有人做原料、有品牌願意賣。海保署 2021 年成立「海廢再生聯盟」，把這些人串在一起。</p>
         <ul class="alli">
           <li><b>誰在裡面</b>從 29 家成長到約 77 家，包含回收、製造、品牌和研究單位。</li>
@@ -1702,15 +1753,14 @@ p{margin:0 0 1.5em}
           <li><b>做出什麼</b>課桌椅、露營用品、鍵盤滑鼠都已上市。</li>
         </ul>
         <a class="pill line alli-link" href="https://mdrc.oca.gov.tw/" target="_blank" rel="noopener">前往海廢再生聯盟官網 ↗</a>
-      </div>
     </div>
-    <h3 class="h3">為什麼海廢回收比一般回收難？三道牆</h3>
+    <h3 class="h3">為什麼海廢回收比一般回收難？</h3>
     <div class="walls">
       <div class="wall reveal"><div class="w">太髒</div><p>泡過海水、沾滿泥沙、長了藤壺。洗乾淨的錢，常常比材料本身還貴。</p></div>
       <div class="wall reveal"><div class="w">難運</div><p>保麗龍、浮球體積大卻沒什麼重量，一車載不了多少；從離島用船運回台灣，運費最傷。</p></div>
       <div class="wall reveal"><div class="w">難賣</div><p>全新塑膠的價格很低，再生料成本反而比較高。沒有人願意多付錢，做出來也賣不掉。</p></div>
     </div>
-    <div class="t"><div class="tip reveal" data-tip="bottle"><div><div class="lab">小科普</div><h4>買「海廢再生」產品，真的有幫助嗎？</h4><p>有。海廢回收卡在「做出來賣不掉」，有人買，公司才會繼續收。但最根本的，還是少用一次性塑膠。</p></div></div></div>
+    <div class="t tipwide"><div class="tip reveal" data-tip="bottle"><div><div class="lab">小科普</div><h4>買「海廢再生」產品，真的有幫助嗎？</h4><p>有。海廢回收卡在「做出來賣不掉」，有人買，公司才會繼續收。但最根本的，還是少用一次性塑膠。</p></div></div></div>
   </div>
 </section>
 
@@ -1878,8 +1928,7 @@ p{margin:0 0 1.5em}
     islands:{src:'img/islands.jpg',alt:'夕陽下的澎湖海灘與跨海拱橋',cap:'澎湖馬公的海岸',credit:'Mark Kao / Wikimedia Commons',license:'CC0',url:CM+'P6228335_Maggong_-_Flickr_-_Mark_thanks_for_2,000,000-_views_(cropped).jpg'},
     foam:{src:'img/salvage_tw.jpg',alt:'漁港裡兩位工作人員站在小船上，打撈水面上漂浮的垃圾',cap:'在漁港裡打撈海漂垃圾的工作人員（2019）',credit:'迷惘的人生 / Wikimedia Commons',license:'CC BY-SA 2.0',url:CM+'辛苦的垃圾打撈人員_(48882929428).jpg'},
     incinerator:{src:'img/incinerator.jpg',alt:'山谷間的垃圾焚化廠與彩繪煙囪',cap:'台北木柵垃圾焚化廠',credit:'玄史生 / Wikimedia Commons',license:'CC0',url:CM+'Muzha_Refuse_Incineration_Plant_View_from_Maokong_Gondola_20131002a.jpg'},
-    ghostnet:{src:'img/nets_tw.jpg',alt:'漁港碼頭邊堆滿漁網，漁民坐在地上整理',cap:'澎湖馬公港的曬漁網場（2020）',credit:'舟集 Toadboat / Wikimedia Commons',license:'CC BY-SA 4.0',url:CM+'馬公港_(9)曬魚網場.jpg'},
-    pellets:{src:'img/sorting_tw.jpg',alt:'一位婦人在路邊整理推車上一大袋一大袋的回收寶特瓶和鋁罐',cap:'在台北整理回收物的民眾（2024）',credit:'Junyu-K / Wikimedia Commons',license:'CC BY-SA 4.0',url:CM+'202410_正在整理已經收集好可回收垃圾的中年婦女.jpg'}
+    ghostnet:{src:'img/nets_tw.jpg',alt:'漁港碼頭邊堆滿漁網，漁民坐在地上整理',cap:'澎湖馬公港的曬漁網場（2020）',credit:'舟集 Toadboat / Wikimedia Commons',license:'CC BY-SA 4.0',url:CM+'馬公港_(9)曬魚網場.jpg'}
   };
   /*PHOTOS_END*/
 
@@ -2387,7 +2436,7 @@ p{margin:0 0 1.5em}
     {tab:'台南業者・竹木',name:'台南市政府與在地業者',p:'bamboo',yes:false,badge:'不是民生用品：用在能源和農業',take:'蚵棚竹架、漂流木（台南一年 1,538 公噸）',how:'用機具打碎',make:'燃料、肥料、土壤改良劑',cost:'較低，材質單純又集中',will:'高',c:2,w:3}
   ];
   var coTabs=document.getElementById('cotabs'),coBox=document.getElementById('cobox');
-  coTabs.innerHTML=CO.map(function(c){return '<button type="button" aria-pressed="false">'+c.tab+'</button>'}).join('');
+  coTabs.innerHTML=CO.map(function(c){return '<button type="button" aria-pressed="false"><span class="tb">'+c.tab.replace('・','<i>・</i><br>')+'</span></button>'}).join('');
   var coBtns=[].slice.call(coTabs.children);
   function dots(n,w){var s='<div class="dots'+(w?' w':'')+'">';for(var i=0;i<5;i++)s+='<i'+(i<n?' class="f"':'')+'></i>';return s+'</div>'}
   function setCo(i){var c=CO[i];coBtns.forEach(function(b,k){b.setAttribute('aria-pressed',k===i)});
