@@ -1534,15 +1534,18 @@ p{margin:0 0 1.5em}
 dialog#coast[open]{display:flex;flex-direction:column;height:min(830px,calc(100dvh - 28px))}
 dialog#coast>*{flex:none}dialog#coast .m-ph{height:clamp(96px,18vh,190px)}
 dialog#coast .m-body{flex:1 1 0;min-height:0;overflow-y:auto;padding-top:16px;padding-bottom:8px}dialog#coast .mini{margin:3px 0;line-height:1.7}dialog#coast .m-nav{padding-top:12px;padding-bottom:18px}dialog#coast.fin .m-body{display:flex}dialog#coast.fin .fin-wrap{margin:auto}
-.wholist{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:44px 32px}
-.wholist li{display:grid;grid-template-columns:224px minmax(0,1fr);gap:24px;align-items:center;cursor:default}
-.whopic{aspect-ratio:1;border-radius:50%;overflow:hidden}.whopic .ill,.whopic svg{display:block;width:100%;height:100%}
-.wholist h4{margin:0 0 8px;font-size:28px;line-height:1.35}.wholist h4 span{display:inline-block;padding:3px 14px 4px;border-radius:4px;background:#1F5A68;color:#fff;letter-spacing:.06em}
-:root[data-theme="dark"] .wholist h4 span{background:#6FC0D2;color:#10283A}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wholist h4 span{background:#6FC0D2;color:#10283A}}
-.wholist h4 small{display:block;margin-top:8px;font-size:16px;font-weight:700;opacity:.85}
-.wholist p{margin:0;font-size:17px;line-height:1.85}.wholist .dat{color:inherit}
-@media (max-width:900px){.wholist{grid-template-columns:1fr;gap:28px}}
-@media (max-width:520px){.wholist li{grid-template-columns:136px minmax(0,1fr);gap:16px;align-items:start}.wholist h4{font-size:24px}.wholist p{font-size:16px}}
+.whogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,2.4vw,32px);margin-top:clamp(28px,3.5vw,44px)}
+.whocard{--ink:var(--cink);--muted:var(--cmuted);--green:var(--cgreen);color:var(--ink);background:var(--card);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.whoill{aspect-ratio:16/10;overflow:hidden}.whoill .ill{height:100%;width:100%}
+.whobody{padding:14px 16px 18px}
+.whocard .tg{display:inline-block;font-size:12.5px;letter-spacing:.12em;color:#fff;background:var(--c);border-radius:999px;padding:0 10px}
+.whocard h4{font-family:var(--hand);font-size:20px;color:var(--green);margin:6px 0 6px}
+.whocard p{font-size:15.5px;line-height:1.8;margin:0}
+@media (max-width:900px){.whogrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.whogrid{grid-template-columns:1fr}}
+.whocard .tg{background:var(--brand)}
+:root[data-theme="dark"] .whocard{border:1px solid rgba(143,200,240,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 16px 38px rgba(0,0,0,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .whocard{border:1px solid rgba(143,200,240,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 16px 38px rgba(0,0,0,.45)}}
 .topnav{padding-bottom:24px}.tn-track{background:none}
 .turtle{width:50px;height:31px;margin-left:-25px;top:-27px}
 #depth .gauge{width:32px;height:20px;background:none;border-radius:0;overflow:visible}#depth .gauge svg{display:block;width:100%;height:100%}
@@ -1745,7 +1748,7 @@ dialog#coast .m-body{flex:1 1 0;min-height:0;overflow-y:auto;padding-top:16px;pa
     <div class="stages" id="stages"></div>
     <div class="stagebox" id="stagebox" aria-live="polite"></div>
     <h3 class="h3">誰來清？四種海廢，由四個單位分頭負責</h3>
-    <ul class="wholist reveal" id="whoGrid"></ul>
+    <div class="whogrid" id="whoGrid"></div>
     <div class="t"><p class="wtake">四個單位分頭管、統計也分開算，所以新聞裡的數字常對不起來，民眾通報也不知道找誰。</p></div>
     <div class="duo rev">
       <figure class="ph reveal" data-photo="incinerator"></figure>
@@ -2201,7 +2204,8 @@ dialog#coast .m-body{flex:1 1 0;min-height:0;overflow-y:auto;padding-top:16px;pa
     function(t){return '<div class="frame">'+paint('0 0 160 160',CARDSCN[t.k])+'</div><h3>'+t.tag+'</h3><div class="q">'+t.q.slice(0,-2)+'<span>'+t.q.slice(-2)+'</span></div>'},
     function(t){return '<h3>'+t.tag+'</h3><dl><dt>是什麼</dt><dd>'+t.what+'</dd><dt>關鍵數字</dt><dd><div class="big">'+t.num+'</div>'+t.cap+'</dd></dl>'},'typeCount','typesNote');
   /* 04「誰來清」：四種海廢由不同單位負責 */
-  document.getElementById('whoGrid').innerHTML=TYPES.map(function(t){return '<li><div class="whopic">'+paint('0 0 160 160',CARDSCN[t.k],'',' preserveAspectRatio="xMidYMid slice"')+'</div><div><h4><span>'+t.tag+'</span><small>'+t.name+'</small></h4><p>'+t.who+'</p></div></li>'}).join('');
+  document.getElementById('whoGrid').innerHTML=TYPES.map(function(t){return '<div class="whocard reveal" style="--c:'+t.c+'"><div class="whoill">'+paint('0 0 160 160',CARDSCN[t.k],'',' preserveAspectRatio="xMidYMid slice"')+'</div><div class="whobody"><span class="tg">'+t.tag+'</span><h4>'+t.name+'</h4><p>'+t.who+'</p></div></div>'}).join('');
+  document.querySelectorAll('#whoGrid .whocard').forEach(function(x,i){x.style.setProperty('--d',(i*.1)+'s');io.observe(x)});
   var DEX=[
     {i:'bottle',c:'#4f7d92',name:'寶特瓶',verdict:'能回收',where:'各地都有，雲林最多（252 公噸）',ton:'678 公噸',to:'乾淨的做成再生纖維；太髒就燒掉。'},
     {i:'cup',c:'#b0654a',name:'手搖飲杯',verdict:'幾乎不能',where:'觀光海灘、河口最常見',ton:'約 40 億個',tl:'台灣一年用掉的一次性飲料杯（2021 年調查）',to:'杯、膜、吸管材質混雜，幾乎都燒掉。'},
