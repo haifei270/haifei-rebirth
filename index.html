@@ -1530,10 +1530,10 @@ p{margin:0 0 1.5em}
 .sb-bar i.bury{color:#24424A}
 :root[data-theme="dark"] .sb-bar i{color:#10283A}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .sb-bar i{color:#10283A}}
 @media (max-width:600px){.sb{padding-left:44px}.sb-plot{height:320px}.sb-tick em{font-size:12.5px;letter-spacing:0;right:calc(100% + 6px)}.sb-col>b{font-size:14px;letter-spacing:0}.sb-col>span{font-size:15.5px;letter-spacing:0}.sb-bar i{font-size:14px;letter-spacing:0}}
+#types .q{text-align:justify}@media (max-width:600px){#types .q{align-self:stretch;text-align:center}}#types .q span{white-space:nowrap}#types .front h3{align-self:stretch;text-align:center;text-indent:.06em;margin-top:14px;font-size:28px;line-height:1.4}#types .back h3{font-size:26px}
 dialog#coast[open]{display:flex;flex-direction:column;height:min(830px,calc(100dvh - 28px))}
 dialog#coast>*{flex:none}dialog#coast .m-ph{height:clamp(96px,18vh,190px)}
 dialog#coast .m-body{flex:1 1 0;min-height:0;overflow-y:auto;padding-top:16px;padding-bottom:8px}dialog#coast .mini{margin:3px 0;line-height:1.7}dialog#coast .m-nav{padding-top:12px;padding-bottom:18px}dialog#coast.fin .m-body{display:flex}dialog#coast.fin .fin-wrap{margin:auto}
-#types .q{text-wrap:balance}
 .wholist{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:44px 32px}
 .wholist li{display:grid;grid-template-columns:224px minmax(0,1fr);gap:24px;align-items:center;cursor:default}
 .whopic{aspect-ratio:1;border-radius:50%;overflow:hidden}.whopic .ill,.whopic svg{display:block;width:100%;height:100%}
@@ -1543,8 +1543,6 @@ dialog#coast .m-body{flex:1 1 0;min-height:0;overflow-y:auto;padding-top:16px;pa
 .wholist p{margin:0;font-size:17px;line-height:1.85}.wholist .dat{color:inherit}
 @media (max-width:900px){.wholist{grid-template-columns:1fr;gap:28px}}
 @media (max-width:520px){.wholist li{grid-template-columns:136px minmax(0,1fr);gap:16px;align-items:start}.wholist h4{font-size:24px}.wholist p{font-size:16px}}
-#types .place{font-size:30px;line-height:1.35;min-height:0}#types .front .place{margin-top:14px}
-#types .kind{font-size:16px;font-weight:700;color:var(--cmuted);margin-bottom:6px}
 .topnav{padding-bottom:24px}.tn-track{background:none}
 .turtle{width:50px;height:31px;margin-left:-25px;top:-27px}
 #depth .gauge{width:32px;height:20px;background:none;border-radius:0;overflow:visible}#depth .gauge svg{display:block;width:100%;height:100%}
@@ -2194,14 +2192,14 @@ dialog#coast .m-body{flex:1 1 0;min-height:0;overflow-y:auto;padding-top:16px;pa
         setTimeout(function(){flipTo(true)},500)})});
       cell.appendChild(g);el.appendChild(cell);io.observe(cell)})}
   var TYPES=[
-    {k:'coast',c:'#b07a45',tag:'岸際',name:'海岸廢棄物',q:'沖上沙灘的垃圾，淨灘撿的就是它',what:'被浪沖上岸、或遊客留在海邊的垃圾。',who:'環境部，由各縣市清潔隊執行，加上企業、學校的淨灘志工。',look:'寶特瓶、手搖杯、塑膠袋、漂流木，和大量分不出種類的碎塑膠。',num:'4,882 公噸',cap:'2025 年全台淨灘清回的量'},
+    {k:'coast',c:'#b07a45',tag:'海岸',name:'海岸廢棄物',q:'沖上沙灘的垃圾，淨灘撿的就是它',what:'被浪沖上岸、或遊客留在海邊的垃圾。',who:'環境部，由各縣市清潔隊執行，加上企業、學校的淨灘志工。',look:'寶特瓶、手搖杯、塑膠袋、漂流木，和大量分不出種類的碎塑膠。',num:'4,882 公噸',cap:'2025 年全台淨灘清回的量'},
     {k:'float',c:'#4f7d92',tag:'海面',name:'海漂廢棄物',q:'還漂在海上，沒人看得到它',what:'漂在海面上，跟著洋流越漂越遠。',who:'海洋委員會海洋保育署（海保署），加上 6,665 艘漁船組成的「環保艦隊」順手撈回。',look:'浮在水面的保麗龍、浮球、寶特瓶，常聚成一條垃圾帶。',num:'4,174 公噸',cap:'2025 年全台撈回的海漂垃圾'},
     {k:'seabed',c:'#3f6f5a',tag:'海底',name:'海底廢棄物',q:'沉在海底，纏住海龜和珊瑚',what:'沉在海底，最多的是遺失的「幽靈漁網」。',who:'海保署，加上 6,089 名「潛海戰將」潛水員下海打撈。',look:'纏在礁石上的漁網、繩索，還有沉下去的輪胎和金屬。',num:'63.27%',cap:'海底垃圾中漁具的比例（2020–2024）'},
     {k:'port',c:'#9a6a78',tag:'漁港',name:'漁港廢棄物',q:'漁船帶回港的垃圾，要放哪裡？',what:'漁船帶回港的垃圾和廢漁具。',who:'農業部漁業署和地方政府，全國已設 93 處海廢暫置區。',look:'破漁網、斷繩子、保麗龍浮具，和漁船上產生的生活垃圾。',num:'8.25%',cap:'2025 年漁港廢棄物中被回收的比例'}
   ];
   makeCards(document.getElementById('types'),TYPES,
-    function(t){return '<div class="frame">'+paint('0 0 160 160',CARDSCN[t.k])+'</div><h3 class="place">'+t.tag+'</h3><div class="kind">'+t.name+'</div><div class="q">'+t.q+'</div>'},
-    function(t){return '<h3 class="place">'+t.tag+'</h3><div class="kind">'+t.name+'</div><dl><dt>是什麼</dt><dd>'+t.what+'</dd><dt>關鍵數字</dt><dd><div class="big">'+t.num+'</div>'+t.cap+'</dd></dl>'},'typeCount','typesNote');
+    function(t){return '<div class="frame">'+paint('0 0 160 160',CARDSCN[t.k])+'</div><h3>'+t.tag+'</h3><div class="q">'+t.q.slice(0,-2)+'<span>'+t.q.slice(-2)+'</span></div>'},
+    function(t){return '<h3>'+t.tag+'</h3><dl><dt>是什麼</dt><dd>'+t.what+'</dd><dt>關鍵數字</dt><dd><div class="big">'+t.num+'</div>'+t.cap+'</dd></dl>'},'typeCount','typesNote');
   /* 04「誰來清」：四種海廢由不同單位負責 */
   document.getElementById('whoGrid').innerHTML=TYPES.map(function(t){return '<li><div class="whopic">'+paint('0 0 160 160',CARDSCN[t.k],'',' preserveAspectRatio="xMidYMid slice"')+'</div><div><h4><span>'+t.tag+'</span><small>'+t.name+'</small></h4><p>'+t.who+'</p></div></li>'}).join('');
   var DEX=[
